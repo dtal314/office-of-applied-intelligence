@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Office of Applied Intelligence</title>
+
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* VOICE: direct, senior, addressed to RVi leadership; a proposal, not a brochure.
+   IDEA: a landscape architect's phasing plan. The 30/60/90 is drawn as parcels built out in phases.
+   PICTURE: our own work on video up top; the phasing plan on the plan tab.
+   COLOUR and TYPE: RVi-family palette (petrol, teal, green, orange), white ground; Source Serif heads, Source Sans body.
+   LAYOUT: sticky tab bar, one view per tab, wide single column with paired splits. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1619);--surf:light-dark(#f1f1f1,#12232a);--ink:light-dark(#1d2a2f,#e8eff1);--mut:light-dark(#4a5a60,#9fb3b9);
+  --line:light-dark(#d8dee0,#28404a);--band:#00485c;--band2:#003a4a;--bink:#eef4f5;--bmut:#b4d0d6;--acc:light-dark(#00707a,#4fc3cf);--sun:#ef8a2f;--sunt:#f6a35e;
+  --head:light-dark(#00546a,#7fd0da);--g:light-dark(#4c7a2e,#8fc062);--t:light-dark(#007c87,#4fc3cf);--o:light-dark(#e0731e,#f6a35e);
+  --disp:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);margin:0;text-wrap:balance;color:var(--head);letter-spacing:-.01em}
+.dark h1,.dark h2,.dark h3{color:#fff}
+h1{font-size:clamp(2.1rem,5vw,3.3rem);line-height:1.04;font-weight:800}
+h2{font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.08;font-weight:750}
+h3{font-size:1.15rem;line-height:1.25;font-weight:700}
+p{margin:0;max-width:68ch}
+a{color:var(--acc)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(5vw,18px)}
+.band{padding-block:clamp(36px,5vw,72px)}
+.dark{background:var(--band);color:var(--bink)}.dark p,.dark .mut{color:var(--bmut)}.dark a{color:var(--sunt)}
+.mut{color:var(--mut)}.lead{font-size:1.18rem;color:var(--mut)}
+.head{display:flex;flex-direction:column;gap:12px;margin-bottom:30px}
+.kick{font-weight:600;color:var(--acc);font-size:.98rem}.dark .kick{color:var(--sunt)}
+.g2,.g3,.g4{display:grid;gap:26px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.st{display:flex;flex-direction:column;gap:10px}
+ul.l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+ul.l li{padding-left:18px;position:relative}ul.l li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--sun)}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-block:10px}
+.brand{text-decoration:none;display:flex;align-items:center;gap:12px;font-family:var(--disp);font-weight:700;font-size:1.12rem;color:var(--head);white-space:nowrap;line-height:1.05}
+.brand small{display:block;font:600 .78rem var(--body);color:var(--mut);letter-spacing:.02em}
+.mark{display:flex;align-items:flex-end;gap:1px;font:800 2rem/1 var(--body);letter-spacing:-.04em}
+.mark i{font-style:normal}.mark i:nth-child(1){color:var(--g)}.mark i:nth-child(2){color:var(--t)}.mark i:nth-child(3){color:var(--o)}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:4px;font-weight:600;font-size:.98rem;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{color:var(--head)}nav a[aria-current=page]{background:var(--band);color:#fff}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero .w{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:44px;align-items:center}
+.for{display:inline-block;background:var(--sun);color:#1d1205;font-weight:700;padding:5px 12px;border-radius:3px;font-size:.92rem;align-self:flex-start}
+.reel{position:relative;border-radius:6px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.reel iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+.cap{font-size:.86rem;color:var(--bmut);margin-top:10px}
+.names{font-family:var(--disp);font-weight:650;font-size:1.1rem;color:var(--bink)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:20px 14px;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--disp);font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;color:var(--acc);line-height:1;font-stretch:80%}
+.stats span{font-size:.92rem;color:var(--mut)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:6px;padding:22px}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.who div{padding:16px 18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.who b{display:block;font-family:var(--disp)}.who span{font-size:.93rem;color:var(--mut)}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.glance a{display:flex;flex-direction:column;gap:10px;padding:24px;border-right:1px solid var(--line);color:inherit;text-decoration:none;background:var(--bg)}
+.glance a:last-child{border-right:0;background:var(--surf)}.glance a:hover{background:var(--surf)}
+.glance p{color:var(--mut);font-size:.98rem}
+@media (max-width:900px){.glance{grid-template-columns:minmax(0,1fr)}.glance a{border-right:0;border-bottom:1px solid var(--line)}}
+.hero-img{margin:0}.rot{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#000}
+.rot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}.rot img.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.rot img{transition:none}}
+.hero-img figcaption{font-size:.86rem;color:var(--bmut);margin-top:10px}
+.agenda td:first-child{width:8em;color:var(--mut);font-weight:600}
+.agenda td:nth-child(2){font-weight:600}
+.agenda tr.ph td{background:var(--band);color:var(--sun);font-family:var(--disp);font-weight:800;font-size:1.05rem;padding:10px 14px;white-space:normal;width:auto}
+.craft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.craft figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.craft img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.craft b{display:block;font-family:var(--disp);font-size:1.15rem}.craft span{color:var(--mut);font-size:.96rem}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip img{flex:0 0 min(520px,82%);aspect-ratio:16/10;object-fit:cover;border-radius:6px;scroll-snap-align:start}
+@media (max-width:900px){.craft{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.craft{grid-template-columns:minmax(0,1fr)}.agenda tr.ph td{padding-inline-start:14px}.agenda tr.ph td::before{content:none}}
+/* plan */
+.fig{position:relative;background:var(--surf);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fig svg{display:block;width:100%;height:auto}
+.phase-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:22px}.phase-shots a{display:flex;flex-direction:column;gap:8px;color:var(--mut);text-decoration:none;font-size:.92rem}.phase-shots img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;border:1px solid var(--line);display:block}.phase-shots a:hover span{color:var(--acc)}@media (max-width:760px){.phase-shots{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.roadmap{color:var(--ink,#1d2a30);overflow-x:auto}.roadmap svg{display:block;width:100%;min-width:760px;height:auto}
+.phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:28px}
+.phase>div{padding:24px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.phase>div:last-child{border-right:0}
+.day{font-family:var(--disp);font-weight:800;font-stretch:78%;font-size:3.2rem;line-height:1;color:var(--acc)}
+.out{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);font-size:.96rem}.out b{display:block;font-size:.85rem;color:var(--mut)}
+.pilot{border-top:4px solid var(--sun);padding-top:14px}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+th{text-align:left;font-size:.88rem;color:var(--mut);font-weight:600;padding:8px 12px 8px 0;border-bottom:2px solid var(--line)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+/* work */
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.vids figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.vids video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:5px;display:block}
+.vids figcaption{font-size:.95rem}.vids figcaption b{display:block;font-family:var(--disp)}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tools div{padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.host{font-size:.85rem;color:var(--mut);font-weight:600}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.shots img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;border:1px solid var(--line);display:block;background:#fff}
+/* terms */
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.ask div{padding:24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.ask .n{font-family:var(--disp);font-weight:800;color:var(--sun);font-size:1.4rem;line-height:1}
+.give{border-left:4px solid var(--acc);padding-left:18px}
+/* plan */
+.phead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin-bottom:26px}
+.phead .day{font-size:clamp(4rem,9vw,6.5rem)}
+.sess{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;padding:22px 0;border-top:1px solid var(--line);align-items:start}
+.sess h3{margin-bottom:6px}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.clips:empty{display:none}
+.clips figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.clips video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:5px;display:block}
+.clips figcaption{font-size:.9rem;color:var(--mut)}.dark .clips figcaption{color:var(--bmut)}
+.out2{margin-top:20px;padding:16px 20px;border-left:4px solid var(--sun);background:var(--bg);border-radius:4px;max-width:none}
+.apps{margin-bottom:10px}
+.asks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.asks li{padding:16px 0 16px 30px;border-bottom:1px solid var(--line);position:relative;font-size:1.08rem}
+.asks li::before{content:"";position:absolute;left:4px;top:1.45em;width:10px;height:10px;border-radius:50%;background:var(--sun)}
+@media (max-width:900px){.sess{grid-template-columns:minmax(0,1fr)}.phead{grid-template-columns:minmax(0,1fr);gap:6px}}
+.pf-hero{background:linear-gradient(160deg,var(--surf),var(--bg))}
+.pf-lead{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:14px}
+.pf-lead img{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block;min-height:180px}
+.pf-lead img:first-child{grid-row:span 2;aspect-ratio:16/10}
+.anims{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.anims figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.anims video{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:5px}
+.anims b{display:block;font-family:var(--disp);color:var(--bink)}.anims span{font-size:.9rem;color:var(--bmut)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;display:block;transition:transform .25s}
+.gallery img:hover{transform:scale(1.03)}
+@media (max-width:900px){.anims{grid-template-columns:repeat(2,minmax(0,1fr))}.pf-lead{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.pf-lead img:first-child{grid-row:auto}}
+@media (max-width:600px){.anims{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.gallery img{transition:none}}
+/* people */
+.person{display:grid;grid-template-columns:170px minmax(0,1fr);gap:26px;align-items:start}
+.person img{width:170px;aspect-ratio:4/5;object-fit:cover;border-radius:5px;display:block}
+.role{color:var(--mut);font-weight:600}
+.cv td:first-child{width:9.5em;color:var(--mut);font-weight:400;white-space:normal}
+.cv b{font-family:var(--disp)}
+.sub{margin:40px 0 10px}
+footer{padding-block:28px;font-size:.88rem;color:var(--bmut);background:var(--band2)}
+footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media (max-width:900px){
+  .hero .w,.g2,.g3,.g4,.phase,.vids,.tools,.shots,.ask,.who{grid-template-columns:minmax(0,1fr)}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2n){border-right:0}
+  .phase>div{border-right:0;border-bottom:1px solid var(--line)}
+  nav{margin-left:0;width:100%}
+}
+@media (max-width:600px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div{border-right:1px solid var(--line)!important}
+  .person{grid-template-columns:96px minmax(0,1fr)}.person img{width:96px}
+  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut);font-weight:600}
+  .cv td:first-child{width:6.5em}
+}
+
+/* lightbox */
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,20,26,.94);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:4px;box-shadow:0 20px 50px rgba(0,0,0,.5);background:#111}
+.lb p{color:#dfeef1;font-size:.95rem;max-width:90vw;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:52px;height:52px;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%;transform:translateY(-50%)}.lb .nx{right:14px;top:50%;transform:translateY(-50%)}
+.cvs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:start}
+.cvs .person{grid-template-columns:120px minmax(0,1fr);gap:18px}.cvs .person img{width:120px}
+.cvs .cv td:first-child{width:7.5em}
+@media (max-width:900px){.cvs{grid-template-columns:minmax(0,1fr)}}
+.g5{display:grid;gap:22px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pilot.inv{background:var(--band);color:#fff;border-top-color:var(--sun);padding:16px 16px 18px;border-radius:0 0 6px 6px}.pilot.inv h3{color:#fff}.pilot.inv p{color:#d7e8ec}
+@media (max-width:1000px){.g5{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.g5{grid-template-columns:minmax(0,1fr)}}
+.proc{display:flex;align-items:center;gap:10px;margin-bottom:22px}.proc figure{flex:1;margin:0}
+.proc img,.trio img,.ui img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;display:block;background:#fff;border:1px solid var(--line)}
+.proc figcaption,.trio figcaption,.ui figcaption{font-size:.9rem;color:var(--mut);margin-top:6px;font-weight:600}
+.arr{font-size:1.8rem;color:var(--sun);flex:none}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.trio figure,.ui figure{margin:0}
+.ui{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:26px}.ui img{aspect-ratio:2/1}
+@media (max-width:760px){.proc{flex-direction:column}.arr{transform:rotate(90deg)}.proc figure{width:100%}.trio,.ui{grid-template-columns:minmax(0,1fr)}}
+.books{display:flex;gap:10px;margin-top:10px}.books img{width:72px;height:auto;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.18)}
+.gifwide{margin-top:8px}.gifwide img{width:100%;border-radius:5px;display:block}
+.gifs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.gifs figure{margin:0}.gifs figure.wide{grid-column:1/-1}.gifs figure.wide video{aspect-ratio:16/9;height:auto}
+.gifs img,.gifs video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;display:block;background:#fff;border:1px solid var(--line)}
+.gifs figcaption{font-size:.9rem;color:var(--mut);margin-top:6px;font-weight:600}
+@media (max-width:760px){.gifs{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.gifs video{display:none}}
+.feature{margin:0 0 20px}.feature video{width:100%;display:block;border-radius:6px;background:#000;border:1px solid var(--line)}.feature figcaption{font-size:.9rem;color:var(--mut);margin-top:6px;font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.tiles figure{margin:0}
+.tiles img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;display:block;background:#fff;border:1px solid var(--line)}
+.tiles figcaption{font-size:.9rem;color:var(--mut);margin-top:6px;font-weight:600}
+.craft video{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:5px;display:block;background:#000}
+@media (max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.site-link{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 16px 8px 8px;background:var(--bg);align-self:flex-start}
+.site-link:hover{border-color:var(--acc)}.site-link img{width:150px;height:auto;border-radius:4px;display:block}.site-link b{display:block;color:var(--acc);font-size:1.05rem}.site-link small{color:var(--mut);font-size:.88rem}
+nav{counter-reset:tab}
+nav a{position:relative;counter-increment:tab;padding-right:20px}
+nav a::after{content:counter(tab);position:absolute;top:5px;right:2px;width:16px;height:16px;border-radius:50%;font:700 .66rem/16px var(--body);text-align:center;color:#fff;background:var(--g)}
+nav a:nth-child(3n+2)::after{background:var(--t)}nav a:nth-child(3n)::after{background:var(--o)}
+nav a[aria-current=page]::after{box-shadow:0 0 0 2px #fff}
+.live-wrap{position:relative}
+.live{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.68);color:#fff;font:700 .82rem var(--body);letter-spacing:.03em;text-transform:uppercase;padding:6px 12px 6px 10px;border-radius:999px;pointer-events:none}
+.live i{width:10px;height:10px;border-radius:50%;background:#e5312b;box-shadow:0 0 0 0 rgba(229,49,43,.7);animation:livepulse 1.6s ease-in-out infinite}
+@keyframes livepulse{0%{opacity:1;box-shadow:0 0 0 0 rgba(229,49,43,.6)}50%{opacity:.45;box-shadow:0 0 0 6px rgba(229,49,43,0)}100%{opacity:1;box-shadow:0 0 0 0 rgba(229,49,43,0)}}
+@media (prefers-reduced-motion:reduce){.live i{animation:none}}
+.lb .lbv{display:none;max-width:96vw;max-height:84vh;border-radius:4px;background:#000;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.gifs video,.anims video,.craft video{cursor:zoom-in}
+.gallery.g2x{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gallery.g2x img{aspect-ratio:16/9}
+@media (max-width:640px){.gallery.g2x{grid-template-columns:minmax(0,1fr)}}
+.hero .w{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.hero h1{font-size:clamp(1.9rem,3.6vw,3rem);overflow-wrap:break-word}
+.for{white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="#lab" aria-label="Office of Applied Intelligence, home"><span class="mark" aria-hidden="true"><i>O</i><i>A</i><i>i</i></span><span>Office of Applied Intelligence<small>Jenn Becker + Daniel Tal</small></span></a>
+  <nav aria-label="Pages">
+    <a href="#lab">Proposal</a>
+    <a href="#plan">30 / 60 / 90</a>
+    <a href="#design">Portfolio</a>
+    <a href="#terms">The Ask</a>
+    <a href="#people">Resume</a>
+  </nav>
+</div></header>
+
+<!-- ============ THE PROPOSAL ============ -->
+<main>
+<section class="view" id="v-lab">
+  <div class="band dark hero"><div class="w">
+    <div class="st" style="gap:22px">
+      <span class="for">For the Atwell family of companies</span>
+      <h1>The Office of Applied Intelligence</h1>
+      <p>One AI program for five companies, run from the corporate office. Administration first, then the practices.</p>
+      <p class="names"><span style="white-space:nowrap">Jenn Becker, ASLA</span> &nbsp;+&nbsp; <span style="white-space:nowrap">Daniel Tal, FASLA, RLA</span></p>
+    </div>
+    <figure class="hero-img"><div class="rot" id="rot"><img src="media/infra-13.jpg" alt="Electrical substation model" class="on"><img src="media/infra-00.jpg" alt="Highway interchange model"><img src="media/nova-17.jpg" alt="Rendering made with NOVA"><img src="media/infra-11.jpg" alt="Energy plant model"><img src="media/nova-00.jpg" alt="Rendering made with NOVA"><img src="media/infra-01.jpg" alt="River bridge rendering"><img src="media/nova-21.jpg" alt="Rendering made with NOVA"></div><figcaption>Our modeling and AI rendering work, across infrastructure, energy and community development.</figcaption></figure>
+  </div></div>
+
+  <div class="w" style="padding-top:34px">
+    <div class="stats">
+      <div><b>5</b><span>companies, one AI platform and one policy</span></div>
+      <div><b>3 yrs</b><span>firm-funded AI research and development</span></div>
+      <div><b>17</b><span>national AI talks and articles, 2024 to 2026</span></div>
+      <div><b>38</b><span>combined years in design and technology practice</span></div>
+    </div>
+  </div>
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">The group we would serve</span><h2>Five companies, one way of working with AI</h2>
+      <p class="lead" style="max-width:none">About 2,000 people across engineering, surveying, planning, landscape architecture, construction, power engineering and electrical testing. Each company keeps its own practice. The AI platform, the policy and the administrative tools are shared.</p></div>
+    <div class="g5">
+      <div class="st pilot"><h3>Atwell</h3><p class="mut">Engineering, surveying, land and right-of-way, environmental, GIS and construction management.</p></div>
+      <div class="st pilot"><h3>RVi</h3><p class="mut">Planning and landscape architecture, growing through acquired studios across the country.</p></div>
+      <div class="st pilot"><h3>SCS</h3><p class="mut">Strategic Construction Solutions: engineering, procurement and construction for power and energy.</p></div>
+      <div class="st pilot"><h3>NEI</h3><p class="mut">Electric power engineering: transmission, substations and power systems, based in Lakewood, Colorado.</p></div>
+      <div class="st pilot"><h3>Centurion Power</h3><p class="mut">Electrical acceptance testing, inspection and commissioning.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band dark"><div class="w g2" style="align-items:center">
+    <div class="st" style="gap:14px"><span class="kick">Why now</span><h2>The group is investing in corporate services and digital platforms</h2>
+      <p>The 2026 partnership with Advent International was announced to fund, in Advent's words, "expanded investment in corporate services, digital platforms, and operational infrastructure." The group also adds firms every year, and each one arrives with its own systems, habits and data.</p>
+      <p>That is the work of this office: one AI platform under the corporate services the group is building, and a repeatable way to bring every new firm onto it.</p></div>
+    <ul class="l">
+      <li><b>Growth by acquisition.</b> Six acquisitions in 2024 alone. Every new firm is a new set of software, files and people to bring in.</li>
+      <li><b>Markets that run on AI.</b> Data centers, power and digital infrastructure are core markets. Clients expect a firm that uses the technology it builds for.</li>
+      <li><b>Administration at scale.</b> Proposals, contracts, invoices, hiring and onboarding across five companies is where hours are lost every week.</li>
+      <li><b>Shadow AI.</b> Staff already use personal AI accounts. A group platform brings that work inside the firm's data rules.</li>
+    </ul>
+  </div></div>
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">Our first priority</span><h2>Administration first</h2>
+      <p class="lead" style="max-width:none">The biggest return on AI in a company of this size is in the back office, not the drawing set. Every tool below runs on the group's own platform, under firm accounts, with a person signing off on anything that leaves the building.</p></div>
+    <div class="g3">
+      <div class="st card"><h3>Proposals and pursuits</h3><p class="mut">An assistant that drafts RFP responses, resumes and project write-ups from the group's own past work, for all five companies, ready for a human edit.</p></div>
+      <div class="st card"><h3>Contracts and agreements</h3><p class="mut">First-pass review of client contracts and subconsultant agreements against group standards, flagging risk terms for legal and leadership.</p></div>
+      <div class="st card"><h3>Finance and project accounting</h3><p class="mut">Invoice checks, budget and earned-value summaries, and plain-language answers to project finance questions, drawn from the accounting system.</p></div>
+      <div class="st card"><h3>People and onboarding</h3><p class="mut">An onboarding guide for every new hire and every acquired firm: benefits, policies, systems and who to ask, answered in one place.</p></div>
+      <div class="st card"><h3>Leadership dashboards</h3><p class="mut">Purpose-built screens for the CEO, COO and company presidents: pursuits, backlog, staffing and AI use, across the group or one company at a time.</p></div>
+      <div class="st card"><h3>Group knowledge search</h3><p class="mut">Ask a question and get the answer from the group's own specifications, standards, past projects and procedures, with the source attached.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">The system underneath</span><h2>A group AI platform, built with IT</h2>
+      <p class="lead" style="max-width:none">A back-end AI server for the whole group, inside the group's network or cloud. Claude and Codex run on it under the group's own business accounts, connected to the systems the companies already use. Custom screens for administration, leadership and the practices sit on top.</p></div>
+    <div class="fig">
+      <svg viewBox="0 0 1000 430" role="img" aria-label="Platform diagram. Custom screens for leadership, administration and the five companies sit on top of a group AI server running custom tools and AI agents. The server connects to Claude and Codex under group accounts, to private in-house models, and to the group's existing systems. Everything sits inside IT's security boundary.">
+        <g font-family="Source Sans 3, Segoe UI, sans-serif">
+          <rect x="10" y="10" width="980" height="410" rx="14" fill="none" stroke="#ef8a2f" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <text x="30" y="40" font-size="16" font-weight="600" fill="#ef8a2f">Inside the group's IT security boundary</text>
+          <g font-family="Source Serif 4, Georgia, serif" font-weight="800" font-size="20" text-anchor="middle">
+            <rect x="60" y="58" width="270" height="70" rx="8" fill="#a6c96a"/><text x="195" y="91" fill="#003a4a">Leadership</text>
+            <rect x="365" y="58" width="270" height="70" rx="8" fill="#ef8a2f"/><text x="500" y="91" fill="#1d1205">Administration</text>
+            <rect x="670" y="58" width="270" height="70" rx="8" fill="#a6c96a"/><text x="805" y="91" fill="#003a4a">Five companies</text>
+          </g>
+          <g font-size="15" text-anchor="middle" fill="#003a4a">
+            <text x="195" y="114">dashboards, reports</text><text x="500" y="114" fill="#1d1205">proposals, contracts, HR, finance</text><text x="805" y="114">practice tools for each company</text>
+          </g>
+          <g stroke="#ef8a2f" stroke-width="3"><path d="M195 128 V160"/><path d="M500 128 V160"/><path d="M805 128 V160"/></g>
+          <rect x="60" y="160" width="880" height="96" rx="10" fill="#00485c"/>
+          <text x="500" y="200" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="800" font-size="25" fill="#ef8a2f">Group AI server</text>
+          <text x="500" y="230" text-anchor="middle" font-size="17" fill="#e6f1f3">custom software and AI agents, group sign-in, usage logs, data that stays with the group</text>
+          <g stroke="#ef8a2f" stroke-width="3"><path d="M195 256 V290"/><path d="M500 256 V290"/><path d="M805 256 V290"/></g>
+          <g font-family="Source Serif 4, Georgia, serif" font-weight="800" font-size="19" text-anchor="middle">
+            <rect x="60" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="195" y="325" fill="#fff">Claude and Codex</text>
+            <rect x="365" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="500" y="325" fill="#fff">Private in-house models</text>
+            <rect x="670" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="805" y="325" fill="#fff">Existing group systems</text>
+          </g>
+          <g font-size="15" text-anchor="middle" fill="#e6f1f3">
+            <text x="195" y="352">Anthropic Claude, OpenAI</text><text x="195" y="374">ChatGPT and Codex, group accounts</text>
+            <text x="500" y="352">for work that must never</text><text x="500" y="374">leave the group's network</text>
+            <text x="805" y="352">accounting, HR, project and</text><text x="805" y="374">document systems, connected</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="g2" style="margin-top:26px">
+      <div class="st pilot"><h3>Our own Claude and Codex</h3><p class="mut">AI coding agents build and maintain the group's tools on its own server, under group accounts and group data terms, not personal subscriptions. What used to take a software team takes days.</p></div>
+      <div class="st pilot"><h3>New screens, built to order</h3><p class="mut">Simple, purpose-built interfaces for each job: an onboarding screen for HR, a review screen for contracts, a dashboard for leadership. Changed as needs change, without waiting on a vendor.</p></div>
+      <div class="st pilot"><h3>Connect what the group already uses</h3><p class="mut">Accounting, HR, project and document systems are tied to the platform, so every tool works from the same group information.</p></div>
+      <div class="st pilot"><h3>Built with IT, not around it</h3><p class="mut">IT sets the security rules, owns the infrastructure and approves every connection. Nothing goes live without IT sign-off.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">Every new firm, the same way</span><h2>The acquisition integration kit</h2>
+      <p class="lead" style="max-width:none">A repeatable 90-day path that brings each newly acquired firm onto the group's AI platform, policy and tools, so it is working the group's way in a quarter instead of a year.</p></div>
+    <div class="phase">
+      <div><span class="day">30</span><h3>Connect</h3><p class="mut">Accounts on the group platform, the AI policy and approved tools, onboarding assistant for every employee, and an inventory of the firm's own software and data.</p></div>
+      <div><span class="day">60</span><h3>Teach</h3><p class="mut">The fundamentals sessions, recorded and ready. A named power user in the new firm. Its past projects loaded into group knowledge search for proposals.</p></div>
+      <div><span class="day">90</span><h3>Contribute</h3><p class="mut">The firm's best workflows captured as tools for the rest of the group. Its leaders on the group dashboard. Integration reported to the COO.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">After administration</span><h2>Practice tools for each company</h2>
+      <p class="lead" style="max-width:none">Once the platform is in place, each company gets tools built around how it works. Every result is reviewed and signed off by a qualified professional.</p></div>
+    <div class="g5">
+      <div class="st pilot"><h3>Atwell</h3><p class="mut">Plan and survey QA checks, permitting and entitlement research, GIS and mapping assistants, and site due-diligence summaries.</p></div>
+      <div class="st pilot"><h3>RVi</h3><p class="mut">NOVA AI rendering and Charrette automated 3D modeling for visioning, pursuits and public meetings.</p></div>
+      <div class="st pilot"><h3>SCS</h3><p class="mut">Proposal and estimate support for power and energy work, daily field reports, and construction document search.</p></div>
+      <div class="st pilot"><h3>NEI</h3><p class="mut">Drawing and specification checks for transmission and substation work, and fast lookup of utility standards.</p></div>
+      <div class="st pilot inv"><h3>Centurion Power</h3><p>Test and commissioning reports drafted from field data, ready for the engineer's review and stamp.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">Governance for the whole group</span><h2>One policy, one review ladder</h2></div>
+    <div class="g4">
+      <div class="st card"><h3>Group AI policy</h3><p class="mut">What may go into which tool, by data class: client, employee, financial, critical infrastructure.</p></div>
+      <div class="st card"><h3>Human review</h3><p class="mut">Who checks AI output, at what level, before it reaches a client, a permit set or a contract.</p></div>
+      <div class="st card"><h3>Vendor vetting</h3><p class="mut">Every AI tool reviewed with IT and legal for security, data terms and cost before anyone uses it.</p></div>
+      <div class="st card"><h3>Client disclosure</h3><p class="mut">When and how the group tells clients AI was used, written once and applied in all five companies.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">Proof it works</span><h2>We already build and run AI tools inside a firm</h2>
+      <p class="lead" style="max-width:none">NOVA, our AI rendering app, takes a design model and renders it as day, dusk, night or snow while keeping the design as drawn. Charrette builds 3D models automatically. Both were built with AI coding agents, the same way the group's administrative tools would be.</p></div>
+    <div class="ui"><figure><img src="media/nova-ui-1.jpg" alt="NOVA interface with a site plan aerial and render options" loading="lazy"><figcaption>A custom interface staff actually use</figcaption></figure><figure><img src="media/nova-ui-4.jpg" alt="NOVA difference map highlighting where the render departs from the design" loading="lazy"><figcaption>A built-in check that catches AI errors</figcaption></figure></div>
+    <figure class="feature" style="margin-bottom:0"><div class="live-wrap"><span class="live" aria-hidden="true"><i></i>AI Modeling In Progress</span><video src="media/charrette-hotel.mp4" poster="media/charrette-hotel.jpg" autoplay loop muted playsinline controls preload="metadata" aria-label="Charrette automatically modeling a four-story hotel in SketchUp"></video></div><figcaption>Charrette automated 3D modeling: a hotel built from reference photos</figcaption></figure>
+  </div></div>
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">How we work</span><h2>Realistic about people, careful with the group</h2></div>
+    <div class="g4">
+      <div class="st card"><h3>Adaptation is slow</h3><p class="mut">No mandates and no pressure. Everyone gets the fundamentals; nobody is pushed onto a tool they do not trust yet.</p></div>
+      <div class="st card"><h3>Reward the adapters</h3><p class="mut">Credit, budgeted hours and support for the people who lean in, in every company and every office.</p></div>
+      <div class="st card"><h3>One platform, not five</h3><p class="mut">Shared tools, accounts and policy for the group. Each company keeps its own practice and its own pace.</p></div>
+      <div class="st card"><h3>Built with IT</h3><p class="mut">We start from IT's restrictions and needs, and find the compromise that lets the group build for the long term.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band dark"><div class="w g2" style="align-items:center">
+    <div class="st" style="gap:14px"><span class="kick">Hear it from us</span><h2>AI in Professional Practice, ASLA National 2026</h2><p>Our most recent national session, with Kelly Curl of Colorado State University: the same fundamentals the 30 / 60 / 90 plan teaches. Full recording, 1 hour 16 minutes.</p></div>
+    <div class="reel"><iframe src="https://www.youtube-nocookie.com/embed/iYZNCDQbhAQ" title="AI in Professional Practice, ASLA National 2026, full session" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+  </div></div>
+</section>
+
+<!-- ============ 30 60 90 ============ -->
+<section class="view" id="v-plan">
+  <div class="band"><div class="w">
+    <div class="head"><h1>The first 90 days</h1>
+      <p class="lead">Listen across all five companies, put the administrative tools and the platform in place, then build outward to the practices. Every session is recorded so every office, in every time zone, can take it.</p></div>
+    <div class="roadmap" role="img" aria-label="Roadmap: Days 1 to 30 listen and set policy, Days 31 to 60 first administrative tools, Days 61 to 90 platform and integration kit, Year one practice tools for all five companies"><svg viewBox="0 0 1030 250" font-family="Source Sans 3, Segoe UI, sans-serif"><polygon points="0,0 250,0 274,45 250,90 0,90" fill="#4c7a2e"/><text x="22" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 1 to 30</text><text x="22" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Listen and set policy</text><circle cx="27" cy="125" r="5" fill="#4c7a2e"/><text x="40" y="130" font-size="15.5" fill="currentColor">All five companies</text><circle cx="27" cy="159" r="5" fill="#4c7a2e"/><text x="40" y="164" font-size="15.5" fill="currentColor">Systems and shadow AI</text><circle cx="27" cy="193" r="5" fill="#4c7a2e"/><text x="40" y="198" font-size="15.5" fill="currentColor">Interim group AI policy</text><circle cx="27" cy="227" r="5" fill="#4c7a2e"/><text x="40" y="232" font-size="15.5" fill="currentColor">Fundamentals for all</text><polygon points="250,0 500,0 524,45 500,90 250,90 274,45" fill="#e0731e"/><text x="290" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 31 to 60</text><text x="290" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Administrative tools</text><circle cx="295" cy="125" r="5" fill="#e0731e"/><text x="308" y="130" font-size="15.5" fill="currentColor">Proposal assistant</text><circle cx="295" cy="159" r="5" fill="#e0731e"/><text x="308" y="164" font-size="15.5" fill="currentColor">Contract first-pass review</text><circle cx="295" cy="193" r="5" fill="#e0731e"/><text x="308" y="198" font-size="15.5" fill="currentColor">Onboarding guide</text><circle cx="295" cy="227" r="5" fill="#e0731e"/><text x="308" y="232" font-size="15.5" fill="currentColor">Group accounts with IT</text><polygon points="500,0 750,0 774,45 750,90 500,90 524,45" fill="#007c87"/><text x="540" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 61 to 90</text><text x="540" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Platform</text><circle cx="545" cy="125" r="5" fill="#007c87"/><text x="558" y="130" font-size="15.5" fill="currentColor">Group AI server design</text><circle cx="545" cy="159" r="5" fill="#007c87"/><text x="558" y="164" font-size="15.5" fill="currentColor">Leadership dashboard</text><circle cx="545" cy="193" r="5" fill="#007c87"/><text x="558" y="198" font-size="15.5" fill="currentColor">Integration kit</text><circle cx="545" cy="227" r="5" fill="#007c87"/><text x="558" y="232" font-size="15.5" fill="currentColor">Year-one roadmap</text><polygon points="750,0 1000,0 1024,45 1000,90 750,90 774,45" fill="#00485c"/><text x="790" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Year one</text><text x="790" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Five companies</text><circle cx="795" cy="125" r="5" fill="#00485c"/><text x="808" y="130" font-size="15.5" fill="currentColor">Server live, IT approved</text><circle cx="795" cy="159" r="5" fill="#00485c"/><text x="808" y="164" font-size="15.5" fill="currentColor">Practice tools per company</text><circle cx="795" cy="193" r="5" fill="#00485c"/><text x="808" y="198" font-size="15.5" fill="currentColor">Every new firm onboarded</text><circle cx="795" cy="227" r="5" fill="#00485c"/><text x="808" y="232" font-size="15.5" fill="currentColor">Monthly metrics</text></svg></div>
+  </div></div>
+
+  <div class="band dark"><div class="w">
+    <div class="head"><span class="kick">Before day one: honest expectations</span><h2>Adaptation is slow. We plan for that.</h2>
+      <p class="lead" style="color:var(--bmut)">Most staff will not change how they work in 90 days, and they should not be pushed to. Administrative tools come first because they save hours for everyone without asking anyone to change their craft.</p></div>
+    <div class="g2" style="align-items:start">
+      <ul class="l">
+        <li><b>No mandates, no pressure.</b> Everyone gets the fundamentals. Nobody is told to use a tool they do not trust yet.</li>
+        <li><b>Reward the adapters.</b> Visible credit for staff who bring a working AI method to their work, shared across the group.</li>
+        <li><b>Find the builders.</b> In every company there are people who can help create tools. We find them, train them and build with them.</li>
+        <li><b>Do not expect a return yet.</b> Year one builds the platform, skill and trust. The payback shows up in year two.</li>
+      </ul>
+      <div class="clips">
+        <figure><video src="media/clip-adapters.mp4" poster="media/clip-adapters.jpg" controls preload="none" playsinline></video><figcaption>We are adapters, not adopters</figcaption></figure>
+        <figure><video src="media/clip-roadmap.mp4" poster="media/clip-roadmap.jpg" controls preload="none" playsinline></video><figcaption>Find your person, and don't expect a return yet</figcaption></figure>
+      </div>
+    </div>
+  </div></div>
+
+  <!-- 30 -->
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="phead"><span class="day">30</span><div><span class="kick">Days 1 to 30</span><h2>Listen across the group and set the rules</h2><p class="mut">Meet every company, take stock, and issue the interim policy.</p></div></div>
+    <div class="sess">
+      <div><h3>Listen and baseline</h3><p class="mut">Meet the CEO, COO, corporate officers and the leadership of Atwell, RVi, SCS, NEI and Centurion Power. Sit with finance, HR, marketing and IT. Inventory the software, data rules and AI staff already use on their own, and list where administrative hours are lost.</p></div>
+      <div class="clips"></div>
+    </div>
+    <div class="sess">
+      <div><h3>Session 1. AI fundamentals: from LLMs to your first useful prompt</h3><p class="mut">What a large language model is in plain language, the difference between an answer and a fact, and a simple prompt built from task, context, constraints and output. Taught once, recorded for all five companies.</p></div>
+      <div class="clips"><figure><video src="media/clip-llm.mp4" poster="media/clip-llm.jpg" controls preload="none" playsinline></video><figcaption>What a large language model actually is</figcaption></figure></div>
+    </div>
+    <div class="sess">
+      <div><h3>Session 2. Research, writing and proposals</h3><p class="mut">From a question and source material to an outline, a draft and a proposal narrative, with human editing and evidence checks at each step. Built for marketing and pursuit teams in every company.</p></div>
+      <div class="clips"><figure><video src="media/clip-tandem.mp4" poster="media/clip-tandem.jpg" controls preload="none" playsinline></video><figcaption>Human + AI, working in tandem</figcaption></figure><figure><video src="media/clip-scaffolding.mp4" poster="media/clip-scaffolding.jpg" controls preload="none" playsinline></video><figcaption>AI builds the scaffolding</figcaption></figure></div>
+    </div>
+    <div class="sess">
+      <div><h3>Session 3. Responsible practice: policy, data and human review</h3><p class="mut">What may go into a tool, who reviews the output, when use is disclosed to clients, and how accountability is recorded. The interim group AI policy is issued the same week.</p></div>
+      <div class="clips"><figure><video src="media/clip-liability.mp4" poster="media/clip-liability.jpg" controls preload="none" playsinline></video><figcaption>If you use AI, the liability is on you</figcaption></figure></div>
+    </div>
+    <p class="out2"><b>Day 30, leadership receives:</b> a group AI baseline report, the interim AI policy, an approved tool list, the administrative workflows ranked by hours lost, and the staff in each company who volunteered as adapters.</p>
+  </div></div>
+
+  <!-- 60 -->
+  <div class="band"><div class="w">
+    <div class="phead"><span class="day">60</span><div><span class="kick">Days 31 to 60</span><h2>The first administrative tools</h2><p class="mut">Three tools on pilot, chosen from the day-30 ranking, running under group accounts that IT has approved.</p></div></div>
+    <div class="g3 apps">
+      <div class="card st"><span class="host">Pilot 1</span><h3>Proposal assistant</h3><p class="mut">Drafts RFP responses, resumes and project sheets from the group's past work. Piloted with one marketing team, timed against today's turnaround.</p></div>
+      <div class="card st"><span class="host">Pilot 2</span><h3>Contract first-pass review</h3><p class="mut">Flags risk terms in client and subconsultant agreements against group standards, for legal and leadership to decide.</p></div>
+      <div class="card st"><span class="host">Pilot 3</span><h3>Onboarding guide</h3><p class="mut">Answers new-hire questions about benefits, policies and systems, for every company, and becomes the first piece of the integration kit.</p></div>
+    </div>
+    <div class="sess">
+      <div><h3>Session 4. Coding with AI: from a useful idea to a tested small tool</h3><p class="mut">How a non-programmer describes a tool in plain English, works through an AI draft and tests it. Out of this session comes the group's tool backlog, ranked by hours saved.</p></div>
+      <div class="clips"><figure><video src="media/clip-custom-tools.mp4" poster="media/clip-custom-tools.jpg" controls preload="none" playsinline></video><figcaption>Custom tools from our own workflows</figcaption></figure><figure><video src="media/clip-citizen-dev.mp4" poster="media/clip-citizen-dev.jpg" controls preload="none" playsinline></video><figcaption>English is the new coding language</figcaption></figure></div>
+    </div>
+    <div class="sess">
+      <div><h3>Power users, with time to use it</h3><p class="mut">One power user named in each company, with budgeted hours to practice, support their colleagues and bring requests to the Office of Applied Intelligence. RVi's studios get NOVA and Charrette in the same window.</p></div>
+      <div class="clips"></div>
+    </div>
+    <p class="out2"><b>Day 60, leadership receives:</b> pilot results for the three administrative tools in hours, cost and quality; group AI accounts in place with IT; a power user in every company.</p>
+  </div></div>
+
+  <!-- 90 -->
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="phead"><span class="day">90</span><div><span class="kick">Days 61 to 90</span><h2>The platform, the integration kit and the roadmap</h2><p class="mut">Design the group AI server with IT, ship the leadership dashboard, and agree on year one.</p></div></div>
+    <div class="sess">
+      <div><h3>Group AI server, designed with IT</h3><p class="mut">Where it runs, how people sign in, what it connects to, what is logged, and which work stays on private in-house models. Claude and Codex set up under group accounts to build and run the tools.</p></div>
+      <div class="clips"></div>
+    </div>
+    <div class="sess">
+      <div><h3>Session 5. AI agents: orchestration and supervision</h3><p class="mut">For power users and administrators: workflows where agents carry out coordinated tasks, with permissions, checkpoints and human approval. Where agents are ready for group work, and where they are not.</p></div>
+      <div class="clips"><figure><video src="media/clip-terrain.mp4" poster="media/clip-terrain.jpg" controls preload="none" playsinline></video><figcaption>A working tool built by prompting</figcaption></figure></div>
+    </div>
+    <div class="sess">
+      <div><h3>Session 6. Leadership: the AI Implementation Roadmap</h3><p class="mut">With the CEO, COO and company presidents: where to invest, who owns what, what to budget, how adapters are rewarded and how results are judged. Includes a briefing on AI infrastructure and data centers as a market for the group.</p></div>
+      <div class="clips"><figure><video src="media/clip-labor.mp4" poster="media/clip-labor.jpg" controls preload="none" playsinline></video><figcaption>AI and labor</figcaption></figure></div>
+    </div>
+    <p class="out2"><b>Day 90, leadership receives:</b> the group AI playbook, the final policy and review ladder, the leadership dashboard, version one of the acquisition integration kit, the ranked tool backlog, and a year-one plan and budget.</p>
+  </div></div>
+
+  <!-- scorecard -->
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">What the group tracks</span><h2>Metrics we report to leadership every month</h2>
+      <p class="lead">A picture of how AI is changing work across the group, company by company, so leadership can decide where to invest.</p></div>
+    <table class="stack">
+      <thead><tr><th>Metric</th><th>What we track</th><th>How leadership uses it</th></tr></thead>
+      <tbody>
+        <tr><td>Administrative hours</td><td>Hours saved on proposals, contracts, invoicing, onboarding and reporting, by task and company</td><td>Staffing and overhead decisions grounded in real numbers</td></tr>
+        <tr><td>Level of adaptation</td><td>Share of staff using AI on real work, by company, office and role</td><td>See how far the group has come and set realistic next steps</td></tr>
+        <tr><td>Integration speed</td><td>Days for each acquired firm to reach the platform, policy and tools</td><td>Plan acquisitions knowing how fast a new firm can work the group's way</td></tr>
+        <tr><td>Who is adapting</td><td>The people and teams leading the way, by name</td><td>Recognize and reward them, give them hours, make them power users</td></tr>
+        <tr><td>Who can build</td><td>Staff with the interest and skill to help create tools for their own work</td><td>Pair them with the Office and grow the group's own tool library</td></tr>
+        <tr><td>Risk</td><td>Tools reviewed for client data, critical infrastructure data, copyright and licensure; issues raised</td><td>Keep the policy and review ladder current</td></tr>
+        <tr><td>Cost</td><td>AI accounts, server and model spend against hours saved</td><td>Budget the platform with eyes open</td></tr>
+      </tbody>
+    </table>
+  </div></div>
+
+  <div class="band dark"><div class="w">
+    <div class="head"><span class="kick">After day 90</span><h2>Year one</h2></div>
+    <div class="g3">
+      <div class="st"><h3>The platform goes live</h3><p>The group AI server, approved by IT, running the administrative tools, the leadership dashboard and group knowledge search.</p></div>
+      <div class="st"><h3>Practice tools, company by company</h3><p>Atwell, RVi, SCS, NEI and Centurion Power each get tools built around how they work, reviewed by their own professionals.</p></div>
+      <div class="st"><h3>The group in public</h3><p>We keep presenting nationally, now with the group's name and its people beside us. The group is seen leading AI in its markets, not following.</p></div>
+    </div>
+    <div class="clips" style="margin-top:30px">
+      <figure><video src="media/clip-kelly.mp4" poster="media/clip-kelly.jpg" controls preload="none" playsinline></video><figcaption>Kelly Curl, CSU: where AI belongs in design</figcaption></figure>
+      <figure><video src="media/clip-closing.mp4" poster="media/clip-closing.jpg" controls preload="none" playsinline></video><figcaption>A return to the fundamentals</figcaption></figure>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ OUR ASK ============ -->
+<section class="view" id="v-terms">
+  <div class="band"><div class="w g2" style="align-items:start">
+    <div class="head" style="margin:0"><span class="kick">What we hope for</span><h1>The Ask</h1>
+      <p class="lead">We join as a team of two, at the corporate office. Simply put, this is what we would need.</p></div>
+    <ul class="asks">
+      <li>Full-time corporate roles, working remotely from our Colorado homes, with travel to the companies as needed</li>
+      <li>A reporting line to the COO or CEO, with authority across all five companies</li>
+      <li>Director-level titles for the Office of Applied Intelligence</li>
+      <li>Funded as group overhead, with modeling and rendering billed to projects where it fits</li>
+      <li>A significant pay increase, with an annual bonus tied to agreed results</li>
+      <li>A platform budget agreed with IT: accounts, server and tools</li>
+      <li>We keep the tools we build for the profession, including NOVA and Charrette; the group uses them free</li>
+      <li>Freedom to consult, teach and speak, disclosed to the group and never competing with it</li>
+      <li>Health insurance and a 401(k)</li>
+    </ul>
+  </div></div>
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">The other side of the table</span><h2>The group's needs</h2>
+      <p class="lead">Before anything is signed we want to understand what the group expects from us, and be just as clear about what it gets back.</p></div>
+    <div class="g2" style="align-items:start">
+      <div class="st card"><h3>Questions we want to ask</h3>
+        <ul class="l">
+          <li><b>Expectations.</b> What does leadership expect from this office in the first year, and from which companies?</li>
+          <li><b>IT and data.</b> Who leads IT and security today, and what is already decided about AI tools and accounts?</li>
+          <li><b>Roles.</b> Who decides priorities between the five companies, and where does our authority start and stop?</li>
+          <li><b>Acquisitions.</b> How are new firms brought in today, and who owns that process?</li>
+          <li><b>What success looks like.</b> Which results would make this worth it at 90 days, and at one year?</li>
+          <li><b>Check-ins.</b> A standing weekly meeting with our executive sponsor, plus a written plan revisited every quarter.</li>
+        </ul>
+      </div>
+      <div class="st card"><h3>What we provide, and how it pays for itself</h3>
+        <ul class="l">
+          <li><b>Hours back in administration.</b> Proposals, contracts, invoicing and onboarding, measured by task and company and reported monthly.</li>
+          <li><b>Faster integration.</b> Each acquired firm working on the group's platform within a quarter.</li>
+          <li><b>Tools without a software team.</b> Custom tools built with AI coding agents on the group's own server.</li>
+          <li><b>Studio work billed to projects.</b> Modeling, rendering, animation and simulation go onto project fees.</li>
+          <li><b>AI return is a long play.</b> Labor research from The Economist and the International Labour Organization points the same way: AI investment does not pay back on a short, predictable schedule. We want to agree up front on what a realistic return looks like and how we measure it.</li>
+        </ul>
+      </div>
+    </div>
+  </div></div>
+  <div class="band"><div class="w g2" style="align-items:start">
+    <div class="head" style="margin:0"><span class="kick">A conversation to have together</span><h2>Managing the move</h2>
+      <p class="lead">We have been loyal to our current firm for years and want to leave it well.</p></div>
+    <ul class="asks">
+      <li>A start date that respects our notice period and lets us hand off current commitments</li>
+      <li>A clean handoff: we train our successors and leave our current firm's work, data and tools behind</li>
+      <li>What comes with us: our own tools and our speaking schedule</li>
+      <li>No outreach to our current firm's clients or staff</li>
+      <li>How and when the move is announced, to clients and to the profession</li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- ============ PORTFOLIO ============ -->
+<section class="view" id="v-design">
+    <div class="band" ><div class="w">
+    <div class="head"><span class="kick">Infrastructure modeling</span><h2>Bridges, roadways, transit, energy and dams</h2>
+      <p class="lead">3D models and renderings for more than 100 infrastructure projects: bridges, interchanges, roadway sections, complete streets, transit corridors, energy plants and substations, built from engineering CAD and used for pursuits, public meetings and construction sequencing. Montgomery Dam was modeled from engineering grading data, stage by stage through construction, and rendered in NOVA.</p></div>
+    <div class="gallery g2x"><img src="media/infra-00-nova.gif" alt="Highway interchange model" loading="lazy"><img src="media/infra-01-nova.gif" alt="River bridge rendering" loading="lazy"><img src="media/infra-02-nova.gif" alt="Freeway overpass model" loading="lazy"><img src="media/infra-03-nova.gif" alt="Pedestrian bridge rendering" loading="lazy"><img src="media/infra-04-nova.gif" alt="Bridge over a river" loading="lazy"><img src="media/infra-05-nova.gif" alt="Rail bridge aerial" loading="lazy"><img src="media/infra-06-nova.gif" alt="Urban freeway rendering" loading="lazy"><img src="media/infra-07-nova.gif" alt="Transit corridor street" loading="lazy"><img src="media/infra-08-nova.gif" alt="Complete street intersection" loading="lazy"><img src="media/infra-09-nova.gif" alt="Roundabout and roadway" loading="lazy"><img src="media/infra-10-nova.gif" alt="Elevated roadway section" loading="lazy"><img src="media/infra-11-nova.gif" alt="Energy plant model" loading="lazy"><img src="media/infra-12-nova.gif" alt="Energy plant at night" loading="lazy"><img src="media/infra-13-nova.gif" alt="Electrical substation" loading="lazy"><img src="media/infra-14-nova.gif" alt="Arch bridge over a roadway" loading="lazy"><img src="media/infra-15-nova.gif" alt="Desert interchange aerial" loading="lazy"><img src="media/dam-00.jpg" alt="Montgomery Dam reservoir aerial" loading="lazy"><img src="media/dam-01.jpg" alt="Montgomery Dam in winter" loading="lazy"><img src="media/dam-02.jpg" alt="Montgomery Dam overall model" loading="lazy"><img src="media/dam-03.jpg" alt="Dam construction staging model" loading="lazy"><img src="media/dam-05.jpg" alt="Dam staging model, phase three" loading="lazy"><img src="media/dam-11.jpg" alt="Dam pump house model" loading="lazy"></div>
+  </div></div>
+
+  <div class="band pf-hero"><div class="w">
+    <div class="head"><span class="kick">Our core work</span><h1>Modeling, Rendering and Animation</h1>
+      <p class="lead" style="max-width:none">Our core work has always been 3D modeling, animation and simulation for any type of work, from infrastructure to landscape architecture. We would bring these capabilities to the Office of Applied Intelligence, for every company in the group.</p></div>
+    <div style="margin-top:28px"><div class="gallery"><img src="media/nova-00.jpg" alt="AI rendering made with NOVA"><img src="media/nova-01.jpg" alt="AI rendering made with NOVA"><img src="media/nova-02.jpg" alt="AI rendering made with NOVA"><img src="media/nova-03.jpg" alt="AI rendering made with NOVA"><img src="media/nova-04.jpg" alt="AI rendering made with NOVA"><img src="media/nova-06.jpg" alt="AI rendering made with NOVA"><img src="media/nova-07.jpg" alt="AI rendering made with NOVA"><img src="media/nova-08.jpg" alt="AI rendering made with NOVA"><img src="media/nova-09.jpg" alt="AI rendering made with NOVA"><img src="media/nova-10.jpg" alt="AI rendering made with NOVA"><img src="media/nova-11.jpg" alt="AI rendering made with NOVA"><img src="media/nova-12.jpg" alt="AI rendering made with NOVA"><img src="media/nova-13.jpg" alt="AI rendering made with NOVA"><img src="media/nova-14.jpg" alt="AI rendering made with NOVA"><img src="media/nova-15.jpg" alt="AI rendering made with NOVA"><img src="media/nova-16.jpg" alt="AI rendering made with NOVA"><img src="media/nova-17.jpg" alt="AI rendering made with NOVA"><img src="media/nova-18.jpg" alt="AI rendering made with NOVA"><img src="media/nova-19.jpg" alt="AI rendering made with NOVA"><img src="media/nova-20.jpg" alt="AI rendering made with NOVA"><img src="media/nova-21.jpg" alt="AI rendering made with NOVA"><img src="media/nova-22.jpg" alt="AI rendering made with NOVA"><img src="media/nova-23.jpg" alt="AI rendering made with NOVA"><img src="media/nova-24.jpg" alt="AI rendering made with NOVA"><img src="media/nova-25.jpg" alt="AI rendering made with NOVA"></div></div>
+    <div class="head" style="margin-top:44px"><h3 style="font-family:var(--disp);font-size:1.5rem;color:var(--head)">Parks, streets, waterfronts and districts</h3><p class="lead" style="max-width:none">Renders, aerials and drone capture from our studio work: marinas, pedestrian bridges, play spaces, festival streets, ballparks and boardwalks, by day and night.</p></div>
+    <div class="gallery"><img src="media/studio-00.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-01.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-02.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-03.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-04.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-05.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-06.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-07.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-08.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-09.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-10.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-11.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-12.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-13.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-14.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-15.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-16.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-17.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-18.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-19.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-20.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-21.jpg" alt="Project rendering from our studio" loading="lazy"><img src="media/studio-22.jpg" alt="Project rendering from our studio" loading="lazy"></div>
+  </div></div>
+
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">Hand drawn to rendered</span><h2>From a sketchbook page to a finished render</h2>
+      <p class="lead" style="max-width:none">A pen sketch of Yorktown Beach, carried through flat color, a daytime render and a night render, keeping the drawing's composition the whole way.</p></div>
+    <div class="proc"><figure><img src="media/sketch-0.jpg" alt="Pen and ink sketch of Yorktown Beach and its bridge" loading="lazy"><figcaption>1. Hand sketch</figcaption></figure><span class="arr" aria-hidden="true">&#8594;</span><figure><img src="media/sketch-1.jpg" alt="Flat color version of the Yorktown Beach sketch" loading="lazy"><figcaption>2. Flat color</figcaption></figure><span class="arr" aria-hidden="true">&#8594;</span><figure><img src="media/sketch-2.jpg" alt="Daytime render made from the sketch" loading="lazy"><figcaption>3. Day render</figcaption></figure><span class="arr" aria-hidden="true">&#8594;</span><figure><img src="media/sketch-3.jpg" alt="Night render made from the sketch" loading="lazy"><figcaption>4. Night render</figcaption></figure></div>
+    <div class="gifwide"><img src="media/gif-yorktown.gif" alt="Animated sequence from hand sketch to day and night renders of Yorktown Beach" loading="lazy"></div>
+  </div></div>
+
+  <div class="band"><div class="w">
+    <div class="head"><h2>Automated CAD and 3D Modeling Work</h2></div>
+    <div class="proc"><figure><img src="media/gif-sketch.gif" alt="Animated site sketch turning into an illustrative render" loading="lazy"><figcaption>Sketch to illustrative plan</figcaption></figure><span class="arr" aria-hidden="true">&#8594;</span><figure><img src="media/gif-cad.gif" alt="Animated CAD plan with layers turning on" loading="lazy"><figcaption>CAD layers sorted for modeling</figcaption></figure><span class="arr" aria-hidden="true">&#8594;</span><figure><img src="media/gif-model.gif" alt="Animated 3D site model building up by layer" loading="lazy"><figcaption>CAD to 3D site model</figcaption></figure></div>
+    <div class="gifs"><figure><img src="media/gif-hotel.gif" alt="Animated hotel model built from reference photos" loading="lazy"><figcaption>Hotel modeled from photos</figcaption></figure><figure><img src="media/gif-concepts.gif" alt="Animated concept massing options for a block" loading="lazy"><figcaption>Concept options in minutes</figcaption></figure><figure><video src="media/gif-house.mp4" poster="media/gif-house.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Animated house model building from a site"></video><figcaption>House modeled from a plan</figcaption></figure><figure><video src="media/gif-school.mp4" poster="media/gif-school.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Animated school campus model building up"></video><figcaption>School campus build-up</figcaption></figure><figure><video src="media/gif-courtyard.mp4" poster="media/gif-courtyard.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Animated courtyard building model"></video><figcaption>Courtyard building walkthrough</figcaption></figure><figure><video src="media/ent-reel.mp4" poster="media/ent-reel.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Enterprise reel: flyby past Earth, jump to warp, battle over Earth"></video><figcaption>Starship Enterprise: built and modeled by Charrette, then animated in SketchUp</figcaption></figure></div>
+  </div></div>
+
+
+
+
+  <div class="band dark"><div class="w">
+    <div class="head"><span class="kick">Animation and 3D capture</span><h2>Moving pictures of real places</h2></div>
+    <div class="anims">
+      <figure><video src="media/anim-telluride.mp4" poster="media/anim-telluride.jpg" autoplay loop muted playsinline preload="metadata"></video><figcaption><b>Telluride, Colorado</b><span>Drone photogrammetry flyover: a real site rebuilt in 3D</span></figcaption></figure>
+      <figure><video src="media/anim-crown.mp4" poster="media/anim-crown.jpg" autoplay loop muted playsinline preload="metadata"></video><figcaption><b>Crown Mountain Park</b><span>Drone-captured 3D model of an existing park</span></figcaption></figure>
+      <figure><video src="media/clip-animation.mp4" poster="media/clip-animation.jpg" autoplay loop muted playsinline preload="metadata"></video><figcaption><b>Massing to animation</b><span>AI animation from a massing model, ASLA 2026</span></figcaption></figure>
+      <figure><video src="media/anim-placemaker.mp4" poster="media/anim-placemaker.jpg" autoplay loop muted playsinline preload="metadata"></video><figcaption><b>Manhattan in one minute</b><span>PlaceMaker building a city model inside SketchUp</span></figcaption></figure>
+          <figure><video src="media/anim-marina.mp4" poster="media/anim-marina.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Flyover of the Weigand Marina master plan"></video><figcaption><b>Weigand Marina</b><span>Master plan flyover of a lakeside marina</span></figcaption></figure>
+      <figure><video src="media/anim-pier.mp4" poster="media/anim-pier.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Boat moving past the marina pier"></video><figcaption><b>The boat pier</b><span>A boat runs past the new pier and breakwater</span></figcaption></figure>
+      <figure><video src="media/anim-fallspark.mp4" poster="media/anim-fallspark.jpg" autoplay loop muted playsinline preload="metadata" aria-label="AI animation of Falls Park from photo to night render"></video><figcaption><b>Falls Park AI animation</b><span>Photo to sketch to render to night, animated with AI</span></figcaption></figure>
+      <figure><video src="media/anim-waukee-mp.mp4" poster="media/anim-waukee-mp.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Aerial flythrough of the Waukee master plan"></video><figcaption><b>Waukee master plan</b><span>Civic campus, library and lakes from the air</span></figcaption></figure>
+    </div>
+  </div></div>
+
+
+  
+
+
+
+
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">Photoreal rendering</span><h2>Light, material and atmosphere</h2></div>
+    <div class="gallery"><img src="media/pf-tw00.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw04.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw09.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw17.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw22.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw27.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw28.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw31.jpg" alt="Photoreal rendering by Daniel Tal"><img src="media/pf-tw35.jpg" alt="Photoreal rendering by Daniel Tal"></div>
+    <div class="head" style="margin-top:50px"><span class="kick">Design visualization</span><h2>Parks, plazas, streets and communities in SketchUp</h2></div>
+    <div class="gallery g2x"><img src="media/pf-su00-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su11-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su16-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su21-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su24-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su30-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su31-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su36-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su38-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su39-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su42-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su46-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su54-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su58-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su60-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su62-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su69-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"><img src="media/pf-su70-nova.gif" alt="SketchUp design visualization by Daniel Tal" loading="lazy"></div>
+  </div></div>
+
+</section>
+
+<section class="view" id="v-people">
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">Resumes and CVs</span></div>
+    <div class="cvs">
+      <article class="st">
+    <div class="person">
+      <img src="media/headshot-becker.jpg" alt="Jenn Becker">
+      <div class="st">
+        <h2>Jenn Becker, ASLA</h2>
+        <span class="role">Digital Technology Strategist and co-lead of AI research and development</span>
+        <p>Designer, 3D visualization specialist and FAA-licensed drone pilot. Runs point on daily AI research: evaluates established and startup AI companies, writes the regular AI briefing to firm leadership, and deploys AI tools to staff. Manages 13 drone pilots across nine offices. Co-presents nationally on AI with Daniel.</p>
+      </div>
+    </div>
+    <h3 class="sub">Experience</h3>
+    <table class="cv">
+      <tr><td>2022 to now</td><td><b>Confluence</b>, Denver. Digital Technology Strategist, co-manager of the Digital Studio. AI research and development for the firm; 3D models, renderings, animation and multimedia for nine offices; trains drone pilots across the country; wrote the firm's 3D modeling training standards.</td></tr>
+      <tr><td>2019 to 2022</td><td><b>Flow Design Collaborative</b>, Denver. Landscape Designer. Ran the 3D graphics studio; drone pilot, CAD standards lead and website designer; entitlement and construction document sets.</td></tr>
+      <tr><td>2016 to 2019</td><td><b>DHM Design</b>, Denver. Landscape Designer. Park, trail and ecologically sensitive sites for the National Park Service, BLM and municipalities; graphics and documents for Denver's first shared street and fire restoration projects; renderings and animation alongside Daniel.</td></tr>
+    </table>
+    <h3 class="sub">Selected projects</h3>
+    <table class="cv">
+      <tr><td>Falls Park</td><td>Sioux Falls, South Dakota. Led the 3D effort for the master plan: drone scan for existing conditions, SketchUp model, Lumion renderings.</td></tr>
+      <tr><td>Wallace Grimes Park</td><td>Grimes, Iowa. Led the 3D effort for a 26-acre park, including a day and night animation.</td></tr>
+    </table>
+    <h3 class="sub">Speaking, skills and education</h3>
+    <table class="cv">
+      <tr><td>Speaking</td><td>ASLA National 2026 and 2025, CLARB 2026, Trimble Dimensions 2026, SketchUp 3D Summit and 3D Basecamp (2024 to 2026), AWFS Fair 2025, with Daniel Tal.</td></tr>
+      <tr><td>Tools</td><td>AutoCAD, Civil 3D, SketchUp, Lumion, D5, Twinmotion, Pix4D, Adobe Photoshop, Premiere, Illustrator and InDesign; generative AI image, video and modeling tools.</td></tr>
+      <tr><td>Licenses</td><td>FAA-licensed remote drone pilot.</td></tr>
+      <tr><td>Education</td><td>Colorado State University, BS Landscape Architecture, minor in Global Environmental Sustainability; 2014 ASLA Merit Award. Front Range Community College, teaching assistant, Architecture and Landscape Design I and II.</td></tr>
+    </table>
+      </article>
+      <article class="st">
+    <div class="person">
+      <img src="media/headshot-tal.jpg" alt="Daniel Tal">
+      <div class="st">
+        <h2>Daniel A. Tal, FASLA, RLA</h2>
+        <span class="role">Digital Studio Manager and lead of firm-mandated AI research and development</span>
+        <p>Landscape architect, author, software developer and lecturer with 28 years in practice. Elevated to ASLA Fellow in 2020 for leadership in technology. Registered landscape architect in Colorado since 2009. Creator of PlaceMaker, Urban Paint and Charrette.</p>
+      </div>
+    </div>
+
+    <h3 class="sub">Experience</h3>
+    <table class="cv">
+      <tr><td>2020 to now</td><td><b>Confluence</b>, Denver. Digital Studio Manager. Leads firm-mandated AI research and development with Jenn Becker; training, drone and technology implementation across nine offices; built NOVA, the firm's AI rendering app.</td></tr>
+      <tr><td>2017 to now</td><td><b>PlaceMaker and Urban Paint</b>. Co-creator and owner of two commercial 3D modeling apps for SketchUp, AutoCAD and Revit.</td></tr>
+      <tr><td>2016 to 2020</td><td><b>DHM Design</b>, Denver. Digital Studio Manager. More than 100 modeling, rendering and drone projects across four offices, plus staff training.</td></tr>
+      <tr><td>2014 to 2016</td><td><b>Stanley Consultants</b>, Centennial. Ran the 3D visualization studio for a 1,000-person engineering firm: over 200 projects in 20 months with more than 150 colleagues; project manager on a flood mitigation trail and waterfront park.</td></tr>
+      <tr><td>2010 to 2014</td><td><b>Ambit3D</b>, Lakewood. Founder. 3D modeling, animation, design services and software training for firms nationwide.</td></tr>
+      <tr><td>2008 to 2010</td><td><b>RNL</b>, Denver. Design, visualization and project management; master plans and open space for communities in Abu Dhabi and Dubai; teams of 3 to 10.</td></tr>
+      <tr><td>2005 to 2008</td><td><b>studioINSITE</b>, Denver. Project landscape architect for the Denver Justice Center campus with Steven Holl Architects; 14th Street corridor guidelines.</td></tr>
+      <tr><td>2000 to 2005</td><td><b>EDAW</b>, Fort Collins. Design, construction documents and head of 3D graphics for the office.</td></tr>
+      <tr><td>1998 to 2000</td><td><b>Ed Shalkey and Associates; David Jenson Associates</b>, Denver. Drafting, graphics and project support.</td></tr>
+    </table>
+
+    <h3 class="sub">Selected projects</h3>
+    <table class="cv">
+      <tr><td>Communities</td><td>Al Ghadeer (600 acres) and Ghan Toot (1,200 acres), Abu Dhabi; Jebel Ali, Dubai; Ruwais master plan; 9 Mile TOD, Aurora; West Seneca Place, NY.</td></tr>
+      <tr><td>Public places</td><td>Cedar Rapids flood mitigation and riverfront revitalization, Iowa; Bettendorf pocket park; Evergreen Lake boardwalk; Houts and Equalizer park and trails, Loveland; Evans Park, Elizabeth.</td></tr>
+      <tr><td>Civic and campus</td><td>Denver Justice Center; National Marine Corps Museum park, Quantico; NREL plaza, Golden; Metro State plaza, Auraria; Fort Greely design guides, Alaska; CDOT I-25 rest area.</td></tr>
+      <tr><td>Planning</td><td>Destin Harbor District vision plan, Florida; Rockingham Road complete street, Davenport; Main Street Square competition, Rapid City (shortlisted).</td></tr>
+    </table>
+
+    <h3 class="sub">Books, writing and service</h3>
+    <table class="cv">
+      <tr><td>Books, Wiley</td><td><b>Drone Technology in Architecture, Engineering and Construction</b> (with Jon Altschuld, 2021); <b>SketchUp for Site Design</b> (2009, 2nd edition 2016); <b>Rendering in SketchUp</b> (2013).<div class="books"><img src="media/book-drones.jpg" alt="Drone Technology in Architecture, Engineering and Construction, book cover"><img src="media/book-sitedesign.jpg" alt="SketchUp for Site Design, second edition, book cover"><img src="media/book-rendering.jpg" alt="Rendering in SketchUp, book cover"></div></td></tr>
+      <tr><td>Articles</td><td>"Your Mileage May Vary," LAM 2026; "More Than Toys," LAM 2017; JoDLA 2020 paper with Adam Mekies; LAM features on terrain modeling, rendering and CAD workflows.</td></tr>
+      <tr><td>Speaking</td><td>More than 40 national talks since 2005, including a 3D Basecamp keynote (2016), ASLA featured speaker sessions, the Harvard-Smithsonian Center for Astrophysics, and the CLARB 2026 keynote.</td></tr>
+      <tr><td>Registration</td><td>Fellow, ASLA (2020). Registered Landscape Architect, Colorado (2009 to present).</td></tr>
+      <tr><td>Service</td><td>ASLA Education Committee (2012 to 2014); ASLA AMEC Committee (2012 to 2015); ASLA Student Awards jury (2019); CSU Landscape Architecture Alumni Board.</td></tr>
+      <tr><td>Education</td><td>Colorado State University, BS Landscape Architecture, 1998. SUNY Delhi, AA Liberal Arts, 1992.</td></tr>
+    </table>
+      </article>
+    </div>
+    <p class="mut" style="margin-top:26px">References available on request.</p>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="w"><span>Office of Applied Intelligence &nbsp;/&nbsp; Jenn Becker + Daniel Tal &nbsp;/&nbsp; Prepared for the Atwell family of companies</span><span>Rev 01 &nbsp;/&nbsp; December 2026 &nbsp;/&nbsp; Shared privately</span></div></footer>
+
+<script>
+{
+  const views=["lab","plan","design","terms","people"];
+  const links=[...document.querySelectorAll("nav a")];
+  const show=()=>{
+    let h=location.hash.slice(1); if(!views.includes(h)) h="lab";
+    for(const v of views) document.getElementById("v-"+v).classList.toggle("on",v===h);
+    for(const a of links) a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h), a.getAttribute("href")==="#"+h && a.setAttribute("aria-current","page");
+    for(const v of document.querySelectorAll(".view:not(.on) video")) v.pause();
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches) for(const v of document.querySelectorAll(".view.on video[autoplay]")) v.play().catch(()=>{});
+    window.scrollTo(0,0);
+  };
+  addEventListener("hashchange",show); show();
+  const fill=()=>{for(const c of document.querySelectorAll(".stack td:not([data-l])")){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest("table").rows[0].cells[i];c.dataset.l=h?h.textContent:""}};
+  const rot=document.getElementById("rot");
+  if(rot&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const im=[...rot.querySelectorAll("img")];let i=0;setInterval(()=>{if(!document.getElementById("v-lab").classList.contains("on"))return;im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},4500)}
+  fill();
+}
+</script>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous image">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next image">&#8250;</button></div>
+<script>
+(()=>{const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('p');let set=[],i=0,last=null;
+const big=src=>/media\/(nova-\d+|nova-ui-\d|nova-step-\d|auto-[a-z0-9-]+|sketch-\d|studio-\d+|infra-\d+|dam-\d+|pf-(su|tw)\d+)\.jpg$/.test(src)?src.replace('media/','media/big/'):src;
+const BIGV=['ent-reel','ent-assembly','anim-marina','anim-pier','anim-fallspark','anim-waukee-mp','gif-house','gif-school','gif-courtyard'];
+const bigv=src=>{const m=src.match(/media\/([a-z0-9-]+)\.mp4$/);return m&&BIGV.includes(m[1])?'media/big/'+m[1]+'.mp4':src;};
+const vv=document.createElement('video');vv.controls=true;vv.loop=true;vv.muted=true;vv.playsInline=true;vv.className='lbv';im.after(vv);
+const show=()=>{const t=set[i];const lab=t.alt||t.getAttribute('aria-label')||'';
+ if(t.tagName==='VIDEO'){im.style.display='none';im.removeAttribute('src');vv.style.display='block';vv.src=bigv(t.getAttribute('src'));vv.play().catch(()=>{});}
+ else{vv.pause();vv.removeAttribute('src');vv.style.display='none';im.style.display='block';im.src=big(t.getAttribute('src'));im.alt=t.alt;}
+ cap.textContent=lab+'  ('+(i+1)+' of '+set.length+')';};
+const open=t=>{const g=t.closest('.gallery,.strip,.craft,.pf-lead,.proc,.trio,.ui,.tiles,.gifs,.anims')||t.parentElement;set=[...g.querySelectorAll('img,video')];i=set.indexOf(t);last=t;show();lb.classList.add('on');document.body.style.overflow='hidden';lb.querySelector('.x').focus();};
+const close=()=>{vv.pause();vv.removeAttribute('src');lb.classList.remove('on');document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus();};
+const step=d=>{i=(i+d+set.length)%set.length;show();};
+document.querySelectorAll('#v-design img, .strip img, .craft img, .proc img, .trio img, .ui img, .tiles img, .gifs video, .anims video, .craft video').forEach(t=>{t.classList.add('zoomable');t.tabIndex=0;t.addEventListener('click',()=>open(t));t.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open(t);}});});
+lb.querySelector('.x').onclick=close;lb.querySelector('.pv').onclick=()=>step(-1);lb.querySelector('.nx').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb)close();});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
+})();
+</script>
+</body>
+</html>
