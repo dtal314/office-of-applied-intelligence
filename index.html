@@ -6,7 +6,7 @@
 <title>Office of Applied Intelligence</title>
 
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
 <style>
 /* VOICE: direct, senior, addressed to RVi leadership; a proposal, not a brochure.
    IDEA: a landscape architect's phasing plan. The 30/60/90 is drawn as parcels built out in phases.
@@ -14,9 +14,9 @@
    COLOUR and TYPE: RVi-family palette (petrol, teal, green, orange), white ground; Source Serif heads, Source Sans body.
    LAYOUT: sticky tab bar, one view per tab, wide single column with paired splits. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#0b1619);--surf:light-dark(#f1f1f1,#12232a);--ink:light-dark(#1d2a2f,#e8eff1);--mut:light-dark(#4a5a60,#9fb3b9);
-  --line:light-dark(#d8dee0,#28404a);--band:#00485c;--band2:#003a4a;--bink:#eef4f5;--bmut:#b4d0d6;--acc:light-dark(#00707a,#4fc3cf);--sun:#ef8a2f;--sunt:#f6a35e;
-  --head:light-dark(#00546a,#7fd0da);--g:light-dark(#4c7a2e,#8fc062);--t:light-dark(#007c87,#4fc3cf);--o:light-dark(#e0731e,#f6a35e);
+  --bg:light-dark(#ffffff,#111a24);--surf:light-dark(#f1f1f1,#1a2633);--ink:light-dark(#1d2a2f,#e8eff1);--mut:light-dark(#4a5a60,#9fb3b9);
+  --line:light-dark(#d8dee0,#2c3a49);--band:#1c2a3a;--band2:#152130;--bink:#eef1f4;--bmut:#b9c3cf;--acc:light-dark(#b31f2d,#e0626d);--sun:#c8202f;--sunt:#e0626d;
+  --head:light-dark(#1c2a3a,#e8edf2);--g:light-dark(#7d8a99,#9aa6b3);--t:light-dark(#4a5d70,#e0626d);--o:light-dark(#b31f2d,#e0626d);
   --disp:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -225,6 +225,33 @@ nav a[aria-current=page]::after{box-shadow:0 0 0 2px #fff}
 .hero .w{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .hero h1{font-size:clamp(1.9rem,3.6vw,3rem);overflow-wrap:break-word}
 .for{white-space:nowrap}
+/* ATWELL THEME */
+:root{--disp:"Montserrat",Arial,sans-serif;--body:"Montserrat","Segoe UI",Arial,sans-serif;--surf:light-dark(#eef0f3,#1a2633)}
+body{font-size:16px;letter-spacing:.005em}
+h1,h2{font-weight:500;letter-spacing:-.015em}h3{font-weight:600}
+h1{font-size:clamp(2.2rem,4.6vw,3.4rem)}
+.kick{text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:600;color:light-dark(#6b7684,#9aa6b3)}.dark .kick{color:#9aa6b3}
+.top{background:#fff;border-bottom:0;box-shadow:0 1px 0 #e3e6ea}
+.brand{font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:1rem;color:#b31f2d}
+.brand small{text-transform:none;letter-spacing:.02em;color:#6b7684}
+.mark i:nth-child(1){color:#b31f2d}.mark i:nth-child(2){color:#1c2a3a}.mark i:nth-child(3){color:#7d8a99}
+nav a{text-transform:uppercase;letter-spacing:.06em;font-size:.86rem;color:#2c3a49;border-radius:2px}
+nav a[aria-current=page]{background:#b31f2d;color:#fff}
+nav a::after{background:#1c2a3a!important}
+.for{background:#b31f2d;color:#fff;border-radius:2px;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
+.names{font-weight:500}
+.card{border-radius:2px;background:#fff;border-color:#dde1e6}
+.pilot{border-top-color:#b31f2d}
+.pilot.inv{background:#1c2a3a;border-top-color:#b31f2d;border-radius:0}
+.stats b{color:#b31f2d;font-weight:600;font-stretch:normal}
+.day{color:#b31f2d;font-weight:600;font-stretch:normal}
+ul.l li::before,.asks li::before{background:#b31f2d;border-radius:0;transform:rotate(45deg) scale(.85)}
+.out2{border-left-color:#b31f2d}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;bottom:-30px;width:260px;height:200px;opacity:.12;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 92'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3Cpath d='M0 0h40L20 34zM40 0h40L60 34zM80 0h40l-20 34zM20 34h40L40 68zM60 34h40L80 68zM40 68h40L60 92z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
+.hero .w{position:relative;z-index:1}
+footer{background:#152130}
+a{color:#b31f2d}.dark a{color:#e0626d}
 </style>
 </head>
 <body>
@@ -303,28 +330,28 @@ nav a[aria-current=page]::after{box-shadow:0 0 0 2px #fff}
       <p class="lead" style="max-width:none">A back-end AI server for the whole group, inside the group's network or cloud. Claude and Codex run on it under the group's own business accounts, connected to the systems the companies already use. Custom screens for administration, leadership and the practices sit on top.</p></div>
     <div class="fig">
       <svg viewBox="0 0 1000 430" role="img" aria-label="Platform diagram. Custom screens for leadership, administration and the five companies sit on top of a group AI server running custom tools and AI agents. The server connects to Claude and Codex under group accounts, to private in-house models, and to the group's existing systems. Everything sits inside IT's security boundary.">
-        <g font-family="Source Sans 3, Segoe UI, sans-serif">
-          <rect x="10" y="10" width="980" height="410" rx="14" fill="none" stroke="#ef8a2f" stroke-width="2.5" stroke-dasharray="10 8"/>
-          <text x="30" y="40" font-size="16" font-weight="600" fill="#ef8a2f">Inside the group's IT security boundary</text>
-          <g font-family="Source Serif 4, Georgia, serif" font-weight="800" font-size="20" text-anchor="middle">
-            <rect x="60" y="58" width="270" height="70" rx="8" fill="#a6c96a"/><text x="195" y="91" fill="#003a4a">Leadership</text>
-            <rect x="365" y="58" width="270" height="70" rx="8" fill="#ef8a2f"/><text x="500" y="91" fill="#1d1205">Administration</text>
-            <rect x="670" y="58" width="270" height="70" rx="8" fill="#a6c96a"/><text x="805" y="91" fill="#003a4a">Five companies</text>
+        <g font-family="Montserrat, Arial, sans-serif">
+          <rect x="10" y="10" width="980" height="410" rx="14" fill="none" stroke="#c8202f" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <text x="30" y="40" font-size="16" font-weight="600" fill="#c8202f">Inside the group's IT security boundary</text>
+          <g font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+            <rect x="60" y="58" width="270" height="70" rx="8" fill="#e4e8ed"/><text x="195" y="91" fill="#152130">Leadership</text>
+            <rect x="365" y="58" width="270" height="70" rx="8" fill="#c8202f"/><text x="500" y="91" fill="#1d1205">Administration</text>
+            <rect x="670" y="58" width="270" height="70" rx="8" fill="#e4e8ed"/><text x="805" y="91" fill="#152130">Five companies</text>
           </g>
-          <g font-size="15" text-anchor="middle" fill="#003a4a">
+          <g font-size="15" text-anchor="middle" fill="#152130">
             <text x="195" y="114">dashboards, reports</text><text x="500" y="114" fill="#1d1205">proposals, contracts, HR, finance</text><text x="805" y="114">practice tools for each company</text>
           </g>
-          <g stroke="#ef8a2f" stroke-width="3"><path d="M195 128 V160"/><path d="M500 128 V160"/><path d="M805 128 V160"/></g>
-          <rect x="60" y="160" width="880" height="96" rx="10" fill="#00485c"/>
-          <text x="500" y="200" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-weight="800" font-size="25" fill="#ef8a2f">Group AI server</text>
-          <text x="500" y="230" text-anchor="middle" font-size="17" fill="#e6f1f3">custom software and AI agents, group sign-in, usage logs, data that stays with the group</text>
-          <g stroke="#ef8a2f" stroke-width="3"><path d="M195 256 V290"/><path d="M500 256 V290"/><path d="M805 256 V290"/></g>
-          <g font-family="Source Serif 4, Georgia, serif" font-weight="800" font-size="19" text-anchor="middle">
-            <rect x="60" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="195" y="325" fill="#fff">Claude and Codex</text>
-            <rect x="365" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="500" y="325" fill="#fff">Private in-house models</text>
-            <rect x="670" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="805" y="325" fill="#fff">Existing group systems</text>
+          <g stroke="#c8202f" stroke-width="3"><path d="M195 128 V160"/><path d="M500 128 V160"/><path d="M805 128 V160"/></g>
+          <rect x="60" y="160" width="880" height="96" rx="10" fill="#1c2a3a"/>
+          <text x="500" y="200" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="25" fill="#c8202f">Group AI server</text>
+          <text x="500" y="230" text-anchor="middle" font-size="17" fill="#e8edf2">custom software and AI agents, group sign-in, usage logs, data that stays with the group</text>
+          <g stroke="#c8202f" stroke-width="3"><path d="M195 256 V290"/><path d="M500 256 V290"/><path d="M805 256 V290"/></g>
+          <g font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="19" text-anchor="middle">
+            <rect x="60" y="290" width="270" height="110" rx="8" fill="#4a5d70"/><text x="195" y="325" fill="#fff">Claude and Codex</text>
+            <rect x="365" y="290" width="270" height="110" rx="8" fill="#4a5d70"/><text x="500" y="325" fill="#fff">Private in-house models</text>
+            <rect x="670" y="290" width="270" height="110" rx="8" fill="#4a5d70"/><text x="805" y="325" fill="#fff">Existing group systems</text>
           </g>
-          <g font-size="15" text-anchor="middle" fill="#e6f1f3">
+          <g font-size="15" text-anchor="middle" fill="#e8edf2">
             <text x="195" y="352">Anthropic Claude, OpenAI</text><text x="195" y="374">ChatGPT and Codex, group accounts</text>
             <text x="500" y="352">for work that must never</text><text x="500" y="374">leave the group's network</text>
             <text x="805" y="352">accounting, HR, project and</text><text x="805" y="374">document systems, connected</text>
@@ -400,7 +427,7 @@ nav a[aria-current=page]::after{box-shadow:0 0 0 2px #fff}
   <div class="band"><div class="w">
     <div class="head"><h1>The first 90 days</h1>
       <p class="lead">Listen across all five companies, put the administrative tools and the platform in place, then build outward to the practices. Every session is recorded so every office, in every time zone, can take it.</p></div>
-    <div class="roadmap" role="img" aria-label="Roadmap: Days 1 to 30 listen and set policy, Days 31 to 60 first administrative tools, Days 61 to 90 platform and integration kit, Year one practice tools for all five companies"><svg viewBox="0 0 1030 250" font-family="Source Sans 3, Segoe UI, sans-serif"><polygon points="0,0 250,0 274,45 250,90 0,90" fill="#4c7a2e"/><text x="22" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 1 to 30</text><text x="22" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Listen and set policy</text><circle cx="27" cy="125" r="5" fill="#4c7a2e"/><text x="40" y="130" font-size="15.5" fill="currentColor">All five companies</text><circle cx="27" cy="159" r="5" fill="#4c7a2e"/><text x="40" y="164" font-size="15.5" fill="currentColor">Systems and shadow AI</text><circle cx="27" cy="193" r="5" fill="#4c7a2e"/><text x="40" y="198" font-size="15.5" fill="currentColor">Interim group AI policy</text><circle cx="27" cy="227" r="5" fill="#4c7a2e"/><text x="40" y="232" font-size="15.5" fill="currentColor">Fundamentals for all</text><polygon points="250,0 500,0 524,45 500,90 250,90 274,45" fill="#e0731e"/><text x="290" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 31 to 60</text><text x="290" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Administrative tools</text><circle cx="295" cy="125" r="5" fill="#e0731e"/><text x="308" y="130" font-size="15.5" fill="currentColor">Proposal assistant</text><circle cx="295" cy="159" r="5" fill="#e0731e"/><text x="308" y="164" font-size="15.5" fill="currentColor">Contract first-pass review</text><circle cx="295" cy="193" r="5" fill="#e0731e"/><text x="308" y="198" font-size="15.5" fill="currentColor">Onboarding guide</text><circle cx="295" cy="227" r="5" fill="#e0731e"/><text x="308" y="232" font-size="15.5" fill="currentColor">Group accounts with IT</text><polygon points="500,0 750,0 774,45 750,90 500,90 524,45" fill="#007c87"/><text x="540" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 61 to 90</text><text x="540" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Platform</text><circle cx="545" cy="125" r="5" fill="#007c87"/><text x="558" y="130" font-size="15.5" fill="currentColor">Group AI server design</text><circle cx="545" cy="159" r="5" fill="#007c87"/><text x="558" y="164" font-size="15.5" fill="currentColor">Leadership dashboard</text><circle cx="545" cy="193" r="5" fill="#007c87"/><text x="558" y="198" font-size="15.5" fill="currentColor">Integration kit</text><circle cx="545" cy="227" r="5" fill="#007c87"/><text x="558" y="232" font-size="15.5" fill="currentColor">Year-one roadmap</text><polygon points="750,0 1000,0 1024,45 1000,90 750,90 774,45" fill="#00485c"/><text x="790" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Year one</text><text x="790" y="66" font-family="Source Serif 4, Georgia, serif" font-size="21" font-weight="700" fill="#fff">Five companies</text><circle cx="795" cy="125" r="5" fill="#00485c"/><text x="808" y="130" font-size="15.5" fill="currentColor">Server live, IT approved</text><circle cx="795" cy="159" r="5" fill="#00485c"/><text x="808" y="164" font-size="15.5" fill="currentColor">Practice tools per company</text><circle cx="795" cy="193" r="5" fill="#00485c"/><text x="808" y="198" font-size="15.5" fill="currentColor">Every new firm onboarded</text><circle cx="795" cy="227" r="5" fill="#00485c"/><text x="808" y="232" font-size="15.5" fill="currentColor">Monthly metrics</text></svg></div>
+    <div class="roadmap" role="img" aria-label="Roadmap: Days 1 to 30 listen and set policy, Days 31 to 60 first administrative tools, Days 61 to 90 platform and integration kit, Year one practice tools for all five companies"><svg viewBox="0 0 1030 250" font-family="Montserrat, Arial, sans-serif"><polygon points="0,0 250,0 274,45 250,90 0,90" fill="#7d8a99"/><text x="22" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 1 to 30</text><text x="22" y="66" font-family="Montserrat, Arial, sans-serif" font-size="21" font-weight="700" fill="#fff">Listen and set policy</text><circle cx="27" cy="125" r="5" fill="#7d8a99"/><text x="40" y="130" font-size="15.5" fill="currentColor">All five companies</text><circle cx="27" cy="159" r="5" fill="#7d8a99"/><text x="40" y="164" font-size="15.5" fill="currentColor">Systems and shadow AI</text><circle cx="27" cy="193" r="5" fill="#7d8a99"/><text x="40" y="198" font-size="15.5" fill="currentColor">Interim group AI policy</text><circle cx="27" cy="227" r="5" fill="#7d8a99"/><text x="40" y="232" font-size="15.5" fill="currentColor">Fundamentals for all</text><polygon points="250,0 500,0 524,45 500,90 250,90 274,45" fill="#b31f2d"/><text x="290" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 31 to 60</text><text x="290" y="66" font-family="Montserrat, Arial, sans-serif" font-size="21" font-weight="700" fill="#fff">Administrative tools</text><circle cx="295" cy="125" r="5" fill="#b31f2d"/><text x="308" y="130" font-size="15.5" fill="currentColor">Proposal assistant</text><circle cx="295" cy="159" r="5" fill="#b31f2d"/><text x="308" y="164" font-size="15.5" fill="currentColor">Contract first-pass review</text><circle cx="295" cy="193" r="5" fill="#b31f2d"/><text x="308" y="198" font-size="15.5" fill="currentColor">Onboarding guide</text><circle cx="295" cy="227" r="5" fill="#b31f2d"/><text x="308" y="232" font-size="15.5" fill="currentColor">Group accounts with IT</text><polygon points="500,0 750,0 774,45 750,90 500,90 524,45" fill="#4a5d70"/><text x="540" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Days 61 to 90</text><text x="540" y="66" font-family="Montserrat, Arial, sans-serif" font-size="21" font-weight="700" fill="#fff">Platform</text><circle cx="545" cy="125" r="5" fill="#4a5d70"/><text x="558" y="130" font-size="15.5" fill="currentColor">Group AI server design</text><circle cx="545" cy="159" r="5" fill="#4a5d70"/><text x="558" y="164" font-size="15.5" fill="currentColor">Leadership dashboard</text><circle cx="545" cy="193" r="5" fill="#4a5d70"/><text x="558" y="198" font-size="15.5" fill="currentColor">Integration kit</text><circle cx="545" cy="227" r="5" fill="#4a5d70"/><text x="558" y="232" font-size="15.5" fill="currentColor">Year-one roadmap</text><polygon points="750,0 1000,0 1024,45 1000,90 750,90 774,45" fill="#1c2a3a"/><text x="790" y="38" font-size="15" font-weight="600" fill="#fff" opacity=".85">Year one</text><text x="790" y="66" font-family="Montserrat, Arial, sans-serif" font-size="21" font-weight="700" fill="#fff">Five companies</text><circle cx="795" cy="125" r="5" fill="#1c2a3a"/><text x="808" y="130" font-size="15.5" fill="currentColor">Server live, IT approved</text><circle cx="795" cy="159" r="5" fill="#1c2a3a"/><text x="808" y="164" font-size="15.5" fill="currentColor">Practice tools per company</text><circle cx="795" cy="193" r="5" fill="#1c2a3a"/><text x="808" y="198" font-size="15.5" fill="currentColor">Every new firm onboarded</text><circle cx="795" cy="227" r="5" fill="#1c2a3a"/><text x="808" y="232" font-size="15.5" fill="currentColor">Monthly metrics</text></svg></div>
   </div></div>
 
   <div class="band dark"><div class="w">
