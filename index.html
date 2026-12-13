@@ -6,7 +6,7 @@
 <title>Office of Applied Intelligence</title>
 
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600..800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 /* VOICE: direct, senior, addressed to RVi leadership; a proposal, not a brochure.
    IDEA: a landscape architect's phasing plan. The 30/60/90 is drawn as parcels built out in phases.
@@ -14,9 +14,9 @@
    COLOUR and TYPE: RVi-family palette (petrol, teal, green, orange), white ground; Source Serif heads, Source Sans body.
    LAYOUT: sticky tab bar, one view per tab, wide single column with paired splits. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#ffffff,#111a24);--surf:light-dark(#f1f1f1,#1a2633);--ink:light-dark(#1d2a2f,#e8eff1);--mut:light-dark(#4a5a60,#9fb3b9);
-  --line:light-dark(#d8dee0,#2c3a49);--band:#1c2a3a;--band2:#152130;--bink:#eef1f4;--bmut:#b9c3cf;--acc:light-dark(#b31f2d,#e0626d);--sun:#c8202f;--sunt:#e0626d;
-  --head:light-dark(#1c2a3a,#e8edf2);--g:light-dark(#7d8a99,#9aa6b3);--t:light-dark(#4a5d70,#e0626d);--o:light-dark(#b31f2d,#e0626d);
+  --bg:light-dark(#ffffff,#0b1619);--surf:light-dark(#f1f1f1,#12232a);--ink:light-dark(#1d2a2f,#e8eff1);--mut:light-dark(#4a5a60,#9fb3b9);
+  --line:light-dark(#d8dee0,#28404a);--band:#00485c;--band2:#003a4a;--bink:#eef4f5;--bmut:#b4d0d6;--acc:light-dark(#00707a,#4fc3cf);--sun:#ef8a2f;--sunt:#f6a35e;
+  --head:light-dark(#00546a,#7fd0da);--g:light-dark(#4c7a2e,#8fc062);--t:light-dark(#007c87,#4fc3cf);--o:light-dark(#e0731e,#f6a35e);
   --disp:"Source Serif 4",Georgia,serif;--body:"Source Sans 3","Segoe UI",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -207,11 +207,6 @@ footer .w{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 @media (max-width:760px){.tiles{grid-template-columns:minmax(0,1fr)}}
 .site-link{display:inline-flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 16px 8px 8px;background:var(--bg);align-self:flex-start}
 .site-link:hover{border-color:var(--acc)}.site-link img{width:150px;height:auto;border-radius:4px;display:block}.site-link b{display:block;color:var(--acc);font-size:1.05rem}.site-link small{color:var(--mut);font-size:.88rem}
-nav{counter-reset:tab}
-nav a{position:relative;counter-increment:tab;padding-right:20px}
-nav a::after{content:counter(tab);position:absolute;top:5px;right:2px;width:16px;height:16px;border-radius:50%;font:700 .66rem/16px var(--body);text-align:center;color:#fff;background:var(--g)}
-nav a:nth-child(3n+2)::after{background:var(--t)}nav a:nth-child(3n)::after{background:var(--o)}
-nav a[aria-current=page]::after{box-shadow:0 0 0 2px #fff}
 .live-wrap{position:relative}
 .live{position:absolute;top:14px;left:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,.68);color:#fff;font:700 .82rem var(--body);letter-spacing:.03em;text-transform:uppercase;padding:6px 12px 6px 10px;border-radius:999px;pointer-events:none}
 .live i{width:10px;height:10px;border-radius:50%;background:#e5312b;box-shadow:0 0 0 0 rgba(229,49,43,.7);animation:livepulse 1.6s ease-in-out infinite}
@@ -225,58 +220,32 @@ nav a[aria-current=page]::after{box-shadow:0 0 0 2px #fff}
 .hero .w{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .hero h1{font-size:clamp(1.9rem,3.6vw,3rem);overflow-wrap:break-word}
 .for{white-space:nowrap}
-/* ATWELL THEME */
-:root{--disp:"Montserrat",Arial,sans-serif;--body:"Montserrat","Segoe UI",Arial,sans-serif;--surf:light-dark(#eef0f3,#1a2633)}
-body{font-size:16px;letter-spacing:.005em}
-h1,h2{font-weight:500;letter-spacing:-.015em}h3{font-weight:600}
-h1{font-size:clamp(2.2rem,4.6vw,3.4rem)}
-.kick{text-transform:uppercase;letter-spacing:.16em;font-size:.8rem;font-weight:600;color:light-dark(#6b7684,#9aa6b3)}.dark .kick{color:#9aa6b3}
-.top{background:#fff;border-bottom:0;box-shadow:0 1px 0 #e3e6ea}
-.brand{font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:1rem;color:#b31f2d}
-.brand small{text-transform:none;letter-spacing:.02em;color:#6b7684}
-.mark i:nth-child(1){color:#b31f2d}.mark i:nth-child(2){color:#1c2a3a}.mark i:nth-child(3){color:#7d8a99}
-nav a{text-transform:uppercase;letter-spacing:.06em;font-size:.86rem;color:#2c3a49;border-radius:2px}
-nav a[aria-current=page]{background:#b31f2d;color:#fff}
-nav a::after{background:#1c2a3a!important}
-.for{background:#b31f2d;color:#fff;border-radius:2px;text-transform:uppercase;letter-spacing:.08em;font-size:.78rem}
-.names{font-weight:500}
-.card{border-radius:2px;background:#fff;border-color:#dde1e6}
-.pilot{border-top-color:#b31f2d}
-.pilot.inv{background:#1c2a3a;border-top-color:#b31f2d;border-radius:0}
-.stats b{color:#b31f2d;font-weight:600;font-stretch:normal}
-.day{color:#b31f2d;font-weight:600;font-stretch:normal}
-ul.l li::before,.asks li::before{background:#b31f2d;border-radius:0;transform:rotate(45deg) scale(.85)}
-.out2{border-left-color:#b31f2d}
-.hero{position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;right:-40px;bottom:-30px;width:260px;height:200px;opacity:.12;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 92'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.5'%3E%3Cpath d='M0 0h40L20 34zM40 0h40L60 34zM80 0h40l-20 34zM20 34h40L40 68zM60 34h40L80 68zM40 68h40L60 92z'/%3E%3C/g%3E%3C/svg%3E") no-repeat center/contain}
-.hero .w{position:relative;z-index:1}
-footer{background:#152130}
-a{color:#b31f2d}.dark a{color:#e0626d}
+.hero{position:relative;overflow:hidden}.hero .w{position:relative;z-index:1}
 /* PAIRS + TRACKS */
 .pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .pairs.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .pair{margin:0}
-.pair .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:#1c2a3a}
+.pair .ph{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--band)}
 .pair img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}
 .pair img.rn,.pair .tg.rn{animation:pairfade 9s ease-in-out infinite;animation-delay:var(--d,0s)}
 .pair .tg.su{animation:pairfadeinv 9s ease-in-out infinite;animation-delay:var(--d,0s)}
 @keyframes pairfade{0%,38%{opacity:0}50%,88%{opacity:1}100%{opacity:0}}
 @keyframes pairfadeinv{0%,38%{opacity:1}50%,88%{opacity:0}100%{opacity:1}}
 .pair .tg{position:absolute;left:10px;top:10px;padding:4px 9px;font:600 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(28,42,58,.88);pointer-events:none}
-.pair .tg.rn{background:#b31f2d}
+.pair .tg.rn{background:var(--sun)}
 .pair:hover img.rn,.pair:hover .tg{animation-play-state:paused}
 .pair figcaption{font-size:.9rem;color:var(--mut);margin-top:6px;font-weight:600}
 @media (prefers-reduced-motion:reduce){.pair img.rn,.pair .tg.rn{animation:none;opacity:1}.pair .tg.su{display:none}}
 @media (max-width:760px){.pairs,.pairs.p3{grid-template-columns:minmax(0,1fr)}}
-.track{display:inline-block;background:#b31f2d;color:#fff;font:600 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;margin-bottom:12px}
-.track.b{background:#1c2a3a}
-.dark .track.b{background:#4a5d70}
+.track{display:inline-block;background:var(--sun);color:#fff;font:600 .78rem var(--body);letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;margin-bottom:12px}
+.track.b{background:var(--band)}
+.dark .track.b{background:var(--t)}
 .tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.tracks .card{border-top:4px solid #b31f2d;padding:22px 24px}
-.tracks .card.b{border-top-color:#1c2a3a}
+.tracks .card{border-top:4px solid var(--sun);padding:22px 24px}
+.tracks .card.b{border-top-color:var(--band)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.steps>div{border-left:3px solid #b31f2d;padding:4px 0 4px 16px}
-.steps b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7d8a99;margin-bottom:4px}
+.steps>div{border-left:3px solid var(--sun);padding:4px 0 4px 16px}
+.steps b{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
 .sectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .sectors .card{padding:22px 24px}
 .sectors .sys{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}
@@ -285,6 +254,49 @@ a{color:#b31f2d}.dark a{color:#e0626d}
 .assume td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.15);vertical-align:top}
 .assume td:last-child{text-align:right;font-weight:600;color:#fff;white-space:nowrap}
 @media (max-width:900px){.tracks,.steps,.sectors{grid-template-columns:minmax(0,1fr)}}
+/* ===== REV 03: visual pieces ===== */
+.ic{width:34px;height:34px;flex:none;stroke:var(--sun);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tiles4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tile{background:var(--band);color:var(--bink);border-radius:8px;padding:22px 20px;display:flex;flex-direction:column;gap:6px}
+.tile b{font-family:var(--disp);font-weight:800;white-space:nowrap;font-size:clamp(1.7rem,2.9vw,2.6rem);line-height:1;color:var(--sun)}
+.tile span{font-size:.95rem;color:var(--bmut)}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;margin-top:8px}
+.path::before{content:"";position:absolute;left:12.5%;right:12.5%;top:39px;height:4px;background:linear-gradient(90deg,var(--sun),var(--t),var(--g))}
+.path>div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 14px;position:relative}
+.path .n{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 2rem/1 var(--disp);color:#fff;background:var(--band);border:4px solid var(--bg);box-shadow:0 0 0 3px var(--sun)}
+.path>div:nth-child(2) .n{box-shadow:0 0 0 3px var(--t)}.path>div:nth-child(3) .n,.path>div:nth-child(4) .n{box-shadow:0 0 0 3px var(--g)}
+.path .when{font-weight:700;font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--o)}
+.path p{color:var(--mut);font-size:.97rem}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ladder>div{background:var(--bg);border:1px solid var(--line);border-top:5px solid var(--sun);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.ladder>div:nth-child(2){border-top-color:var(--t)}.ladder>div:nth-child(3){border-top-color:var(--g)}
+.ladder .lv{display:flex;align-items:center;gap:12px}.ladder .lv b{font:800 2.4rem/1 var(--disp);color:var(--head)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}.tags span{background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.9rem;font-weight:600}
+.along{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.along>div{display:flex;flex-direction:column;gap:8px}.dark .along p{font-size:.96rem}
+.dark .ic{stroke:var(--sunt)}
+.cos{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cos span{border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:700;font-family:var(--disp);background:var(--bg)}
+.cos span.first{background:var(--sun);border-color:var(--sun);color:#1d1205}.cos i{font-style:normal;color:var(--sun);font-size:1.4rem}
+.icards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.icards>div{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.pairs.p4{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pair .tg.rn{background:var(--sun);color:#1d1205}
+.deck{max-width:980px;margin:0 auto}
+.deck .stage{position:relative;border-radius:8px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#00384a;aspect-ratio:16/9}
+.deck .stage img{width:100%;height:100%;display:block;object-fit:contain}
+.deck button{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;font-size:1.7rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.deck button:hover{background:var(--sun);color:#1d1205}.deck .dp{left:12px}.deck .dn{right:12px}
+.dbar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;color:var(--bmut);font-weight:600;font-size:.92rem}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer}.dots i.on{background:var(--sun)}
+.hl{display:flex;gap:16px;align-items:center;background:var(--band);color:var(--bink);border-left:6px solid var(--sun);border-radius:6px;padding:18px 20px;margin:26px 0 0}
+.hl b{color:#fff;font-family:var(--disp);font-size:1.1rem;display:block}.hl p{color:var(--bmut);max-width:none}
+.roadmap2 svg{display:block;width:100%;min-width:760px;height:auto}.roadmap2{overflow-x:auto}
+@media (max-width:900px){.tiles4,.along,.icards{grid-template-columns:repeat(2,minmax(0,1fr))}.ladder{grid-template-columns:minmax(0,1fr)}.pairs.p4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path{grid-template-columns:minmax(0,1fr);gap:22px}.path::before{display:none}.path>div{flex-direction:row;text-align:left;align-items:flex-start;padding:0}.path .n{flex:none;width:60px;height:60px;font-size:1.5rem}}
+@media (max-width:520px){.tiles4,.along,.icards{grid-template-columns:minmax(0,1fr)}.pairs.p4{grid-template-columns:minmax(0,1fr)}.deck button{width:38px;height:38px}}
+@media (max-width:900px){.hero .w{grid-template-columns:minmax(0,1fr)}
+  .path>div{display:grid;grid-template-columns:60px minmax(0,1fr);column-gap:16px;row-gap:2px;text-align:left;align-items:start}.path .n{grid-row:1/4}.path .when,.path h3,.path p{grid-column:2}}
 </style>
 </head>
 <body>
@@ -306,110 +318,92 @@ a{color:#b31f2d}.dark a{color:#e0626d}
     <div class="st" style="gap:22px">
       <span class="for">For the Atwell family of companies</span>
       <h1>The Office of Applied Intelligence</h1>
-      <p>We start with RVi, where we know the work, and build the Atwell roadmap at the same time. Then AI comes to the group sector by sector: marketing, administration and project management, then the practices.</p>
+      <p>We start with a small group inside RVi. We build it up across RVi, then carry what works to the rest of the group, one company at a time. Steady, over 18 to 24 months.</p>
       <p class="names"><span style="white-space:nowrap">Jenn Becker, ASLA</span> &nbsp;+&nbsp; <span style="white-space:nowrap">Daniel Tal, FASLA, RLA</span></p>
     </div>
     <figure class="hero-img"><div class="rot" id="rot"><img src="media/infra-13.jpg" alt="Electrical substation model" class="on"><img src="media/infra-00.jpg" alt="Highway interchange model"><img src="media/nova-17.jpg" alt="Rendering made with NOVA"><img src="media/infra-11.jpg" alt="Energy plant model"><img src="media/nova-00.jpg" alt="Rendering made with NOVA"><img src="media/infra-01.jpg" alt="River bridge rendering"><img src="media/nova-21.jpg" alt="Rendering made with NOVA"></div><figcaption>Our modeling and AI rendering work, across infrastructure, energy and community development.</figcaption></figure>
   </div></div>
 
   <div class="w" style="padding-top:34px">
-    <div class="stats">
-      <div><b>2</b><span>roadmaps, run side by side: RVi first, the group alongside</span></div>
-      <div><b>5</b><span>companies, one AI policy and one AI server</span></div>
-      <div><b>17</b><span>national AI talks and articles, 2024 to 2026</span></div>
-      <div><b>38</b><span>combined years in design and technology practice</span></div>
+    <div class="tiles4">
+      <div class="tile"><b>1</b><span>small group in RVi, where it starts</span></div>
+      <div class="tile"><b>30 / 60 / 90</b><span>days to prove it, before it grows</span></div>
+      <div class="tile"><b>18 to 24</b><span>months to reach the whole group, not rushed</span></div>
+      <div class="tile"><b>52</b><span>check-ins a year: one every week</span></div>
     </div>
   </div>
 
   <div class="band"><div class="w">
-    <div class="head"><span class="kick">How we start</span><h2>Two roadmaps, run side by side</h2>
-      <p class="lead">We prove AI where we know the work, then carry what we learn to the rest of the group.</p></div>
-    <div class="tracks">
-      <div class="card st"><span class="track">Track A &middot; RVi</span><h3>Start with the lowest-hanging fruit</h3><p class="mut">RVi is the practice we know: its people, its projects and its software. We run the 30 / 60 / 90 plan we built for RVi's landscape architecture and planning studios: fundamentals for every office, NOVA and Charrette on live pursuits, and the first custom tools. Results show up inside 90 days, and RVi becomes the working model for every other company.</p></div>
-      <div class="card st b"><span class="track b">Track B &middot; The Atwell group</span><h3>Build the group roadmap at the same time</h3><p class="mut">While RVi moves, we work with the COO and IT on the plan for all five companies. Find who already uses AI, learn how, write the group AI policy, build the AI server, then bring AI to the group one sector at a time. Steady and tracked, never all at once.</p></div>
+    <div class="head"><span class="kick">The roadmap</span><h2>Start with one. Let it spread.</h2>
+      <p class="lead">Nothing reaches the next group until it has worked in the one before.</p></div>
+    <div class="path">
+      <div><span class="n">1</span><span class="when">Days 1 to 90</span><h3>A small group in RVi</h3><p>Volunteers from RVi's studios run the 30 / 60 / 90 plan with us.</p></div>
+      <div><span class="n">2</span><span class="when">Months 4 to 9</span><h3>All of RVi</h3><p>Every studio, with a power user in each region.</p></div>
+      <div><span class="n">3</span><span class="when">Months 10 to 15</span><h3>The next company</h3><p>The same path, taught with RVi's people and results.</p></div>
+      <div><span class="n">4</span><span class="when">Months 16 to 24</span><h3>The whole group</h3><p>The remaining companies, one at a time.</p></div>
     </div>
-    <div class="steps">
-      <div><b>Step 1</b><h3>Find the people</h3><p class="mut">Who is already using AI, in every company and office, and what for.</p></div>
-      <div><b>Step 2</b><h3>Understand the use</h3><p class="mut">Which tasks, which tools, what data goes in, and where hours are lost today.</p></div>
-      <div><b>Step 3</b><h3>Write the policy</h3><p class="mut">One group AI policy, built from RVi's interim policy, approved with legal and IT.</p></div>
-      <div><b>Step 4</b><h3>Build the AI server</h3><p class="mut">A back-end server running Codex and Claude Code, the engine for every tool we build.</p></div>
-      <div><b>Step 5</b><h3>Sector by sector</h3><p class="mut">Marketing, then administration, then project management, then each company's practice.</p></div>
-      <div><b>Step 6</b><h3>Track and report</h3><p class="mut">Who is using it, how much time it saves, and what it costs, every month.</p></div>
-    </div>
+    <p style="margin-top:26px"><a href="#plan"><b>See the full 30 / 60 / 90 plan</b></a></p>
   </div></div>
 
   <div class="band" style="background:var(--surf)"><div class="w">
-    <div class="head"><span class="kick">Energy and infrastructure</span><h2>From SketchUp model to finished render</h2>
-      <p class="lead">Our models for power, transportation and public works, built in SketchUp from engineering CAD and rendered in NOVA.</p></div>
-    <div class="pairs p3"><figure class="pair" style="--d:0s"><div class="ph"><img class="su" src="media/infra-13-su.jpg" alt="Electrical substation, SketchUp model" loading="lazy"><img class="rn" src="media/infra-13-r.jpg" alt="Electrical substation, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Electrical substation</figcaption></figure><figure class="pair" style="--d:-1.5s"><div class="ph"><img class="su" src="media/infra-11-su.jpg" alt="Energy plant, SketchUp model" loading="lazy"><img class="rn" src="media/infra-11-r.jpg" alt="Energy plant, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Energy plant</figcaption></figure><figure class="pair" style="--d:-3s"><div class="ph"><img class="su" src="media/infra-00-su.jpg" alt="Highway interchange and rail, SketchUp model" loading="lazy"><img class="rn" src="media/infra-00-r.jpg" alt="Highway interchange and rail, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Highway interchange and rail</figcaption></figure></div>
-  </div></div>
-
-  <div class="band"><div class="w">
-    <div class="head"><span class="kick">The group we would serve</span><h2>Five companies, one way of working with AI</h2>
-      <p class="lead" style="max-width:none">About 2,000 people across engineering, surveying, planning, landscape architecture, construction, power engineering and electrical testing. Each company keeps its own practice. The AI platform, the policy and the administrative tools are shared.</p></div>
-    <div class="g5">
-      <div class="st pilot"><h3>Atwell</h3><p class="mut">Engineering, surveying, land and right-of-way, environmental, GIS and construction management.</p></div>
-      <div class="st pilot"><h3>RVi</h3><p class="mut">Planning and landscape architecture, growing through acquired studios across the country.</p></div>
-      <div class="st pilot"><h3>SCS</h3><p class="mut">Strategic Construction Solutions: engineering, procurement and construction for power and energy.</p></div>
-      <div class="st pilot"><h3>NEI</h3><p class="mut">Electric power engineering: transmission, substations and power systems, based in Lakewood, Colorado.</p></div>
-      <div class="st pilot"><h3>Centurion Power</h3><p class="mut">Electrical acceptance testing, inspection and commissioning.</p></div>
+    <div class="head"><span class="kick">What each group learns</span><h2>Three levels, in order</h2></div>
+    <div class="ladder">
+      <div><div class="lv"><b>1</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><h3>The fundamentals, for everyone</h3>
+        <div class="tags"><span>Prompting</span><span>Which tools to use</span><span>When to use them</span><span>How to use them</span><span>The AI policy</span></div></div>
+      <div><div class="lv"><b>2</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg></div><h3>Advanced methods, with the tools to do it</h3>
+        <div class="tags"><span>Generative modeling</span><span>Generative design</span><span>Generative imagery</span><span>Rendering</span></div></div>
+      <div><div class="lv"><b>3</b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z"/><path d="M14.5 6.5l2-2.5 3 3-2.5 2"/></svg></div><h3>Building your own tools, for those who want to</h3>
+        <div class="tags"><span>Coding with AI</span><span>AI agents</span><span>Tools from your own workflow</span></div></div>
     </div>
   </div></div>
 
-  <div class="band dark"><div class="w g2" style="align-items:center">
-    <div class="st" style="gap:14px"><span class="kick">Why now</span><h2>The group is investing in corporate services and digital platforms</h2>
-      <p>The 2026 partnership with Advent International was announced to fund, in Advent's words, "expanded investment in corporate services, digital platforms, and operational infrastructure." The group also adds firms every year, and each one arrives with its own systems, habits and data.</p>
-      <p>That is the work of this office: one AI platform under the corporate services the group is building, and a repeatable way to bring every new firm onto it.</p></div>
-    <ul class="l">
-      <li><b>Growth by acquisition.</b> Six acquisitions in 2024 alone. Every new firm is a new set of software, files and people to bring in.</li>
-      <li><b>Markets that run on AI.</b> Data centers, power and digital infrastructure are core markets. Clients expect a firm that uses the technology it builds for.</li>
-      <li><b>Administration at scale.</b> Proposals, contracts, invoices, hiring and onboarding across five companies is where hours are lost every week.</li>
-      <li><b>Shadow AI.</b> Staff already use personal AI accounts. A group platform brings that work inside the firm's data rules.</li>
-    </ul>
+  <div class="band dark"><div class="w">
+    <div class="head"><span class="kick">Built at the same time</span><h2>The platform under the training</h2></div>
+    <div class="along">
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01M12 10v4"/></svg><h3>The firm's own AI server</h3><p>A custom back-end ChatGPT server for the firm, so usage costs less than separate subscriptions.</p></div>
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.500"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><h3>Room for local AI</h3><p>Designed so the firm can run its own local AI models when it is ready.</p></div>
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="9" cy="8" rx="5" ry="2.5"/><path d="M4 8v4c0 1.4 2.2 2.5 5 2.5s5-1.100 5-2.5V8"/><path d="M10 16.500c.6 1.200 2.600 2 5 2 2.800 0 5-1.100 5-2.500v-4c0-1.300-1.800-2.300-4.200-2.500"/></svg><h3>A plan the CTO and CFO share</h3><p>One cost estimate, based on our hours. Most of the rest is the cost of the tools.</p></div>
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4M9 15l2 2 4-4"/></svg><h3>Milestones and weekly check-ins</h3><p>Set up front, reviewed every week with anyone who wants to be in the room.</p></div>
+    </div>
   </div></div>
 
   <div class="band"><div class="w">
-    <div class="head"><span class="kick">Sector by sector</span><h2>Marketing, administration and project management</h2>
-      <p class="lead">These run the same way in every company, so one tool can serve all five. We take them one at a time, in this order, starting from the systems each one already uses.</p></div>
-    <div class="sectors">
-      <div class="card st"><span class="host">First</span><h3>Marketing and pursuits</h3>
-        <ul class="l"><li>Proposal assistant: RFP responses, resumes and project sheets drafted from the group's past work</li><li>Search across the project photo and image library</li><li>NOVA imagery for pursuits and interviews</li><li>Win and loss notes turned into lessons for the next pursuit</li></ul>
-        <p class="sys"><b>Systems to connect:</b> Deltek Vantagepoint, Adobe InDesign, the project photo library (OpenAsset or similar, to confirm)</p></div>
-      <div class="card st"><span class="host">Second</span><h3>Administration</h3>
-        <ul class="l"><li>Onboarding guide for every new hire and every acquired firm</li><li>HR, benefits and policy answers in one place</li><li>Contract first-pass review against group standards</li><li>Invoice and expense checks, leadership dashboards</li></ul>
-        <p class="sys"><b>Systems to connect:</b> ADP and the move to Workday, Concur, Microsoft 365 and SharePoint</p></div>
-      <div class="card st"><span class="host">Third</span><h3>Project management</h3>
-        <ul class="l"><li>Project status, budget and earned-value summaries in plain language</li><li>Meeting notes turned into action items and follow-ups</li><li>Search across documents, specifications and standards</li><li>QA checklists before every submittal</li></ul>
-        <p class="sys"><b>Systems to connect:</b> Deltek Vision and Vantagepoint, Newforma, Bluebeam, Smartsheet</p></div>
-    </div>
-    <p class="mut" style="margin-top:16px;font-size:.92rem">Systems listed are the ones named in the group's own job postings. We confirm the full list with IT in the first 30 days.</p>
+    <div class="head"><span class="kick">Energy and infrastructure</span><h2>From Lumion render to photoreal</h2>
+      <p class="lead">Our infrastructure models, rendered in Lumion, then taken to photoreal with NOVA. Each picture fades from one to the other.</p></div>
+    <div class="pairs p4"><figure class="pair" style="--d:0.0s"><div class="ph"><img class="su" src="media/infra-00-su.jpg" alt="Highway interchange and rail, Lumion render" loading="lazy"><img class="rn" src="media/infra-00-r.jpg" alt="Highway interchange and rail, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Highway interchange and rail</figcaption></figure><figure class="pair" style="--d:0.0s"><div class="ph"><img class="su" src="media/infra-01-su.jpg" alt="River bridge, Lumion render" loading="lazy"><img class="rn" src="media/infra-01-r.jpg" alt="River bridge, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>River bridge</figcaption></figure><figure class="pair" style="--d:-1.1s"><div class="ph"><img class="su" src="media/infra-02-su.jpg" alt="Freeway overpass and light rail, Lumion render" loading="lazy"><img class="rn" src="media/infra-02-r.jpg" alt="Freeway overpass and light rail, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Freeway overpass and light rail</figcaption></figure><figure class="pair" style="--d:-1.1s"><div class="ph"><img class="su" src="media/infra-03-su.jpg" alt="Pedestrian arch bridge, Lumion render" loading="lazy"><img class="rn" src="media/infra-03-r.jpg" alt="Pedestrian arch bridge, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Pedestrian arch bridge</figcaption></figure><figure class="pair" style="--d:-2.2s"><div class="ph"><img class="su" src="media/infra-04-su.jpg" alt="Pedestrian bridge beside a substation, Lumion render" loading="lazy"><img class="rn" src="media/infra-04-r.jpg" alt="Pedestrian bridge beside a substation, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Pedestrian bridge beside a substation</figcaption></figure><figure class="pair" style="--d:-2.2s"><div class="ph"><img class="su" src="media/infra-05-su.jpg" alt="Road bridge over a river, Lumion render" loading="lazy"><img class="rn" src="media/infra-05-r.jpg" alt="Road bridge over a river, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Road bridge over a river</figcaption></figure><figure class="pair" style="--d:-3.3000000000000003s"><div class="ph"><img class="su" src="media/infra-06-su.jpg" alt="Urban freeway, Lumion render" loading="lazy"><img class="rn" src="media/infra-06-r.jpg" alt="Urban freeway, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Urban freeway</figcaption></figure><figure class="pair" style="--d:-3.3000000000000003s"><div class="ph"><img class="su" src="media/infra-07-su.jpg" alt="Transit stop on a complete street, Lumion render" loading="lazy"><img class="rn" src="media/infra-07-r.jpg" alt="Transit stop on a complete street, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Transit stop on a complete street</figcaption></figure><figure class="pair" style="--d:-4.4s"><div class="ph"><img class="su" src="media/infra-08-su.jpg" alt="Complete street intersection, Lumion render" loading="lazy"><img class="rn" src="media/infra-08-r.jpg" alt="Complete street intersection, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Complete street intersection</figcaption></figure><figure class="pair" style="--d:-4.4s"><div class="ph"><img class="su" src="media/infra-09-su.jpg" alt="Roundabout, Lumion render" loading="lazy"><img class="rn" src="media/infra-09-r.jpg" alt="Roundabout, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Roundabout</figcaption></figure><figure class="pair" style="--d:-5.5s"><div class="ph"><img class="su" src="media/infra-10-su.jpg" alt="Elevated roadway bents, Lumion render" loading="lazy"><img class="rn" src="media/infra-10-r.jpg" alt="Elevated roadway bents, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Elevated roadway bents</figcaption></figure><figure class="pair" style="--d:-5.5s"><div class="ph"><img class="su" src="media/infra-11-su.jpg" alt="Energy plant, Lumion render" loading="lazy"><img class="rn" src="media/infra-11-r.jpg" alt="Energy plant, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Energy plant</figcaption></figure><figure class="pair" style="--d:-6.6000000000000005s"><div class="ph"><img class="su" src="media/infra-12-su.jpg" alt="Energy plant at night, Lumion render" loading="lazy"><img class="rn" src="media/infra-12-r.jpg" alt="Energy plant at night, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Energy plant at night</figcaption></figure><figure class="pair" style="--d:-6.6000000000000005s"><div class="ph"><img class="su" src="media/infra-13-su.jpg" alt="Electrical substation, Lumion render" loading="lazy"><img class="rn" src="media/infra-13-r.jpg" alt="Electrical substation, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Electrical substation</figcaption></figure><figure class="pair" style="--d:-7.700000000000001s"><div class="ph"><img class="su" src="media/infra-14-su.jpg" alt="Arch bridge over a rail yard, Lumion render" loading="lazy"><img class="rn" src="media/infra-14-r.jpg" alt="Arch bridge over a rail yard, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Arch bridge over a rail yard</figcaption></figure><figure class="pair" style="--d:-7.700000000000001s"><div class="ph"><img class="su" src="media/infra-15-su.jpg" alt="Desert interchange aerial, Lumion render" loading="lazy"><img class="rn" src="media/infra-15-r.jpg" alt="Desert interchange aerial, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Desert interchange aerial</figcaption></figure></div>
   </div></div>
 
   <div class="band" style="background:var(--surf)"><div class="w">
-    <div class="head"><span class="kick">The system underneath</span><h2>The AI server: Codex and Claude Code, built with IT</h2>
-      <p class="lead" style="max-width:none">A back-end AI server for the whole group, inside the group's network or cloud. Claude and Codex run on it under the group's own business accounts, connected to the systems the companies already use. Custom screens for administration, leadership and the practices sit on top.</p></div>
+    <div class="head"><span class="kick">The group we would serve</span><h2>Five companies, starting with one</h2>
+      <p class="lead" style="max-width:none">About 2,000 people. Each company keeps its own practice. The AI platform and the policy are shared.</p></div>
+    <div class="cos"><span class="first">RVi</span><i aria-hidden="true">&rarr;</i><span>Atwell</span><span>SCS</span><span>NEI</span><span>Centurion Power</span></div>
+  </div></div>
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">The system underneath</span><h2>The firm's own AI server, built with IT</h2>
+      <p class="lead" style="max-width:none">A custom back-end ChatGPT server inside the firm's network or cloud. Staff work through one firm account, and the data stays with the firm. Claude and Codex run beside it to build the tools.</p></div>
     <div class="fig">
       <svg viewBox="0 0 1000 430" role="img" aria-label="Platform diagram. Custom screens for leadership, administration and the five companies sit on top of a group AI server running custom tools and AI agents. The server connects to Claude and Codex under group accounts, to private in-house models, and to the group's existing systems. Everything sits inside IT's security boundary.">
-        <g font-family="Montserrat, Arial, sans-serif">
-          <rect x="10" y="10" width="980" height="410" rx="14" fill="none" stroke="#c8202f" stroke-width="2.5" stroke-dasharray="10 8"/>
-          <text x="30" y="40" font-size="16" font-weight="600" fill="#c8202f">Inside the group's IT security boundary</text>
-          <g font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="20" text-anchor="middle">
-            <rect x="60" y="58" width="270" height="70" rx="8" fill="#e4e8ed"/><text x="195" y="91" fill="#152130">Leadership</text>
-            <rect x="365" y="58" width="270" height="70" rx="8" fill="#c8202f"/><text x="500" y="91" fill="#1d1205">Administration</text>
-            <rect x="670" y="58" width="270" height="70" rx="8" fill="#e4e8ed"/><text x="805" y="91" fill="#152130">Five companies</text>
+        <g font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif">
+          <rect x="10" y="10" width="980" height="410" rx="14" fill="none" stroke="#ef8a2f" stroke-width="2.5" stroke-dasharray="10 8"/>
+          <text x="30" y="40" font-size="16" font-weight="600" fill="#ef8a2f">Inside the group's IT security boundary</text>
+          <g font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="20" text-anchor="middle">
+            <rect x="60" y="58" width="270" height="70" rx="8" fill="#e3eef0"/><text x="195" y="91" fill="#003a4a">Leadership</text>
+            <rect x="365" y="58" width="270" height="70" rx="8" fill="#ef8a2f"/><text x="500" y="91" fill="#1d1205">Administration</text>
+            <rect x="670" y="58" width="270" height="70" rx="8" fill="#e3eef0"/><text x="805" y="91" fill="#003a4a">Five companies</text>
           </g>
-          <g font-size="15" text-anchor="middle" fill="#152130">
+          <g font-size="15" text-anchor="middle" fill="#003a4a">
             <text x="195" y="114">dashboards, reports</text><text x="500" y="114" fill="#1d1205">proposals, contracts, HR, finance</text><text x="805" y="114">practice tools for each company</text>
           </g>
-          <g stroke="#c8202f" stroke-width="3"><path d="M195 128 V160"/><path d="M500 128 V160"/><path d="M805 128 V160"/></g>
-          <rect x="60" y="160" width="880" height="96" rx="10" fill="#1c2a3a"/>
-          <text x="500" y="200" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="25" fill="#c8202f">Group AI server</text>
+          <g stroke="#ef8a2f" stroke-width="3"><path d="M195 128 V160"/><path d="M500 128 V160"/><path d="M805 128 V160"/></g>
+          <rect x="60" y="160" width="880" height="96" rx="10" fill="#00485c"/>
+          <text x="500" y="200" text-anchor="middle" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="25" fill="#ef8a2f">Group AI server</text>
           <text x="500" y="230" text-anchor="middle" font-size="17" fill="#e8edf2">custom software and AI agents, group sign-in, usage logs, data that stays with the group</text>
-          <g stroke="#c8202f" stroke-width="3"><path d="M195 256 V290"/><path d="M500 256 V290"/><path d="M805 256 V290"/></g>
-          <g font-family="Montserrat, Arial, sans-serif" font-weight="800" font-size="19" text-anchor="middle">
-            <rect x="60" y="290" width="270" height="110" rx="8" fill="#4a5d70"/><text x="195" y="325" fill="#fff">Claude and Codex</text>
-            <rect x="365" y="290" width="270" height="110" rx="8" fill="#4a5d70"/><text x="500" y="325" fill="#fff">Private in-house models</text>
-            <rect x="670" y="290" width="270" height="110" rx="8" fill="#4a5d70"/><text x="805" y="325" fill="#fff">Existing group systems</text>
+          <g stroke="#ef8a2f" stroke-width="3"><path d="M195 256 V290"/><path d="M500 256 V290"/><path d="M805 256 V290"/></g>
+          <g font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif" font-weight="800" font-size="19" text-anchor="middle">
+            <rect x="60" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="195" y="325" fill="#fff">Claude and Codex</text>
+            <rect x="365" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="500" y="325" fill="#fff">Private in-house models</text>
+            <rect x="670" y="290" width="270" height="110" rx="8" fill="#007c87"/><text x="805" y="325" fill="#fff">Existing group systems</text>
           </g>
           <g font-size="15" text-anchor="middle" fill="#e8edf2">
             <text x="195" y="352">Anthropic Claude, OpenAI</text><text x="195" y="374">ChatGPT and Codex, group accounts</text>
@@ -419,60 +413,30 @@ a{color:#b31f2d}.dark a{color:#e0626d}
         </g>
       </svg>
     </div>
-    <div class="g2" style="margin-top:26px">
-      <div class="st pilot"><h3>Our own Codex and Claude Code</h3><p class="mut">AI coding agents build and maintain the group's tools on its own server, under group accounts and group data terms, not personal subscriptions. What used to take a software team takes days.</p></div>
-      <div class="st pilot"><h3>New screens, built to order</h3><p class="mut">Simple, purpose-built interfaces for each job: an onboarding screen for HR, a review screen for contracts, a dashboard for leadership. Changed as needs change, without waiting on a vendor.</p></div>
-      <div class="st pilot"><h3>Connect what the group already uses</h3><p class="mut">Accounting, HR, project and document systems are tied to the platform, so every tool works from the same group information.</p></div>
-      <div class="st pilot"><h3>Built with IT, not around it</h3><p class="mut">IT sets the security rules, owns the infrastructure and approves every connection. Nothing goes live without IT sign-off.</p></div>
-    </div>
-  </div></div>
-
-  <div class="band"><div class="w">
-    <div class="head"><span class="kick">Every new firm, the same way</span><h2>The acquisition integration kit</h2>
-      <p class="lead" style="max-width:none">A repeatable 90-day path that brings each newly acquired firm onto the group's AI platform, policy and tools, so it is working the group's way in a quarter instead of a year.</p></div>
-    <div class="phase">
-      <div><span class="day">30</span><h3>Connect</h3><p class="mut">Accounts on the group platform, the AI policy and approved tools, onboarding assistant for every employee, and an inventory of the firm's own software and data.</p></div>
-      <div><span class="day">60</span><h3>Teach</h3><p class="mut">The fundamentals sessions, recorded and ready. A named power user in the new firm. Its past projects loaded into group knowledge search for proposals.</p></div>
-      <div><span class="day">90</span><h3>Contribute</h3><p class="mut">The firm's best workflows captured as tools for the rest of the group. Its leaders on the group dashboard. Integration reported to the COO.</p></div>
-    </div>
-  </div></div>
-
-  <div class="band" style="background:var(--surf)"><div class="w">
-    <div class="head"><span class="kick">After administration</span><h2>Practice tools for each company</h2>
-      <p class="lead" style="max-width:none">Once the platform is in place, each company gets tools built around how it works. Every result is reviewed and signed off by a qualified professional.</p></div>
-    <div class="g5">
-      <div class="st pilot"><h3>Atwell</h3><p class="mut">Plan and survey QA checks, permitting and entitlement research, GIS and mapping assistants, and site due-diligence summaries.</p></div>
-      <div class="st pilot"><h3>RVi</h3><p class="mut">NOVA AI rendering and Charrette automated 3D modeling for visioning, pursuits and public meetings.</p></div>
-      <div class="st pilot"><h3>SCS</h3><p class="mut">Proposal and estimate support for power and energy work, daily field reports, and construction document search.</p></div>
-      <div class="st pilot"><h3>NEI</h3><p class="mut">Drawing and specification checks for transmission and substation work, and fast lookup of utility standards.</p></div>
-      <div class="st pilot inv"><h3>Centurion Power</h3><p>Test and commissioning reports drafted from field data, ready for the engineer's review and stamp.</p></div>
-    </div>
-  </div></div>
-
-  <div class="band"><div class="w">
-    <div class="head"><span class="kick">Governance for the whole group</span><h2>One policy, one review ladder</h2></div>
-    <div class="g4">
-      <div class="st card"><h3>Group AI policy</h3><p class="mut">What may go into which tool, by data class: client, employee, financial, critical infrastructure.</p></div>
-      <div class="st card"><h3>Human review</h3><p class="mut">Who checks AI output, at what level, before it reaches a client, a permit set or a contract.</p></div>
-      <div class="st card"><h3>Vendor vetting</h3><p class="mut">Every AI tool reviewed with IT and legal for security, data terms and cost before anyone uses it.</p></div>
-      <div class="st card"><h3>Client disclosure</h3><p class="mut">When and how the group tells clients AI was used, written once and applied in all five companies.</p></div>
-    </div>
   </div></div>
 
   <div class="band" style="background:var(--surf)"><div class="w">
     <div class="head"><span class="kick">Proof it works</span><h2>We already build and run AI tools inside a firm</h2>
-      <p class="lead" style="max-width:none">NOVA, our AI rendering app, takes a design model and renders it as day, dusk, night or snow while keeping the design as drawn. Charrette builds 3D models automatically. Both were built with AI coding agents, the same way the group's administrative tools would be.</p></div>
+      <p class="lead" style="max-width:none">NOVA renders a design model as day, dusk, night or snow while keeping the design as drawn. Charrette builds 3D models automatically. Both were built with AI coding agents.</p></div>
     <div class="ui"><figure><img src="media/nova-ui-1.jpg" alt="NOVA interface with a site plan aerial and render options" loading="lazy"><figcaption>A custom interface staff actually use</figcaption></figure><figure><img src="media/nova-ui-4.jpg" alt="NOVA difference map highlighting where the render departs from the design" loading="lazy"><figcaption>A built-in check that catches AI errors</figcaption></figure></div>
     <figure class="feature" style="margin-bottom:0"><div class="live-wrap"><span class="live" aria-hidden="true"><i></i>AI Modeling In Progress</span><video src="media/charrette-hotel.mp4" poster="media/charrette-hotel.jpg" autoplay loop muted playsinline controls preload="metadata" aria-label="Charrette automatically modeling a four-story hotel in SketchUp"></video></div><figcaption>Charrette automated 3D modeling: a hotel built from reference photos</figcaption></figure>
+  
+  </div></div>
+
+  <div class="band dark"><div class="w">
+    <div class="head"><span class="kick">How we work every day</span><h2>I direct. Claude builds.</h2>
+      <p class="lead" style="color:var(--bmut)">Seventeen slides on how one person runs a whole workload through an AI agent. The slides were assembled by the agent too.</p></div>
+    <div class="deck" id="deck"><div class="stage"><img id="dk" src="media/deck/s01.jpg" alt="Slide 1 of 17"><button class="dp" aria-label="Previous slide">&#8249;</button><button class="dn" aria-label="Next slide">&#8250;</button></div>
+      <div class="dbar"><span id="dkn">1 / 17</span><div class="dots" id="dkd"></div></div></div>
   </div></div>
 
   <div class="band"><div class="w">
     <div class="head"><span class="kick">How we work</span><h2>Realistic about people, careful with the group</h2></div>
-    <div class="g4">
-      <div class="st card"><h3>Adaptation is slow</h3><p class="mut">No mandates and no pressure. Everyone gets the fundamentals; nobody is pushed onto a tool they do not trust yet.</p></div>
-      <div class="st card"><h3>Reward the adapters</h3><p class="mut">Credit, budgeted hours and support for the people who lean in, in every company and every office.</p></div>
-      <div class="st card"><h3>One platform, not five</h3><p class="mut">Shared tools, accounts and policy for the group. Each company keeps its own practice and its own pace.</p></div>
-      <div class="st card"><h3>Built with IT</h3><p class="mut">We start from IT's restrictions and needs, and find the compromise that lets the group build for the long term.</p></div>
+    <div class="icards">
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg><h3>Adaptation is slow</h3><p class="mut">No mandates and no pressure. Nobody is pushed onto a tool they do not trust yet.</p></div>
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500l2.600 5.300 5.900.900-4.300 4.100 1 5.800L12 16.900 6.800 19.600l1-5.800L3.500 9.700l5.900-.900z"/></svg><h3>Reward the adapters</h3><p class="mut">Credit, budgeted hours and support for the people who lean in.</p></div>
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><h3>One platform, not five</h3><p class="mut">Shared tools, accounts and policy. Each company keeps its own pace.</p></div>
+      <div><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Built with IT</h3><p class="mut">We start from IT's rules and needs. Nothing goes live without IT sign-off.</p></div>
     </div>
   </div></div>
 
@@ -482,12 +446,12 @@ a{color:#b31f2d}.dark a{color:#e0626d}
   </div></div>
 </section>
 
-<!-- ============ 30 60 90 ============ -->
+
 <section class="view" id="v-plan">
   <div class="band"><div class="w">
-    <div class="head"><h1>Two roadmaps, run side by side</h1>
-      <p class="lead">Track A puts AI to work in RVi, the practice we know. Track B builds the plan for the whole group at the same time. What works in RVi becomes the model for the other four companies. Every session is recorded so every office, in every time zone, can take it.</p></div>
-    <div class="roadmap" role="img" aria-label="Roadmap in two tracks. Track A, RVi: days 1 to 30 listen and teach fundamentals, days 31 to 60 NOVA and Charrette pilots, days 61 to 90 first custom tools and the RVi roadmap, year one tools in every studio. Track B, the Atwell group: days 1 to 30 find who uses AI and draft the policy, days 31 to 60 policy approved, AI server designed and marketing first, days 61 to 90 server pilot and administration next, year one project management and company by company."><svg viewBox="0 0 1030 340" font-family="Montserrat, Arial, sans-serif"><polygon points="0,0 250,0 274,32 250,64 0,64" fill="#7d8a99"/><text x="22" y="39" font-size="17" font-weight="700" fill="#fff">Days 1 to 30</text><polygon points="250,0 500,0 524,32 500,64 250,64 274,32" fill="#b31f2d"/><text x="290" y="39" font-size="17" font-weight="700" fill="#fff">Days 31 to 60</text><polygon points="500,0 750,0 774,32 750,64 500,64 524,32" fill="#4a5d70"/><text x="540" y="39" font-size="17" font-weight="700" fill="#fff">Days 61 to 90</text><polygon points="750,0 1000,0 1024,32 1000,64 750,64 774,32" fill="#1c2a3a"/><text x="790" y="39" font-size="17" font-weight="700" fill="#fff">Year one</text><rect x="0" y="82" width="1000" height="30" fill="#b31f2d" opacity=".12"/><text x="12" y="102" font-size="13" font-weight="700" letter-spacing="2" fill="#b31f2d">TRACK A &#183; RVi</text><rect x="0" y="212" width="1000" height="30" fill="#1c2a3a" opacity=".12"/><text x="12" y="232" font-size="13" font-weight="700" letter-spacing="2" fill="currentColor">TRACK B &#183; THE ATWELL GROUP</text><circle cx="27" cy="131" r="4.5" fill="#b31f2d"/><text x="39" y="136" font-size="14.5" fill="currentColor">Listen to RVi studios</text><circle cx="27" cy="157" r="4.5" fill="#b31f2d"/><text x="39" y="162" font-size="14.5" fill="currentColor">Sessions 1 to 4</text><circle cx="27" cy="183" r="4.5" fill="#b31f2d"/><text x="39" y="188" font-size="14.5" fill="currentColor">RVi interim AI policy</text><circle cx="277" cy="131" r="4.5" fill="#b31f2d"/><text x="289" y="136" font-size="14.5" fill="currentColor">NOVA and Charrette pilots</text><circle cx="277" cy="157" r="4.5" fill="#b31f2d"/><text x="289" y="162" font-size="14.5" fill="currentColor">Sessions 5 to 7</text><circle cx="277" cy="183" r="4.5" fill="#b31f2d"/><text x="289" y="188" font-size="14.5" fill="currentColor">A power user per region</text><circle cx="527" cy="131" r="4.5" fill="#b31f2d"/><text x="539" y="136" font-size="14.5" fill="currentColor">First custom tools</text><circle cx="527" cy="157" r="4.5" fill="#b31f2d"/><text x="539" y="162" font-size="14.5" fill="currentColor">Sessions 8 to 10</text><circle cx="527" cy="183" r="4.5" fill="#b31f2d"/><text x="539" y="188" font-size="14.5" fill="currentColor">RVi roadmap to leaders</text><circle cx="777" cy="131" r="4.5" fill="#b31f2d"/><text x="789" y="136" font-size="14.5" fill="currentColor">Tools in every studio</text><circle cx="777" cy="157" r="4.5" fill="#b31f2d"/><text x="789" y="162" font-size="14.5" fill="currentColor">Model for the group</text><circle cx="777" cy="183" r="4.5" fill="#b31f2d"/><text x="789" y="188" font-size="14.5" fill="currentColor">Pursuits with AI imagery</text><circle cx="27" cy="261" r="4.5" fill="#4a5d70"/><text x="39" y="266" font-size="14.5" fill="currentColor">Find who uses AI now</text><circle cx="27" cy="287" r="4.5" fill="#4a5d70"/><text x="39" y="292" font-size="14.5" fill="currentColor">Map systems and data</text><circle cx="27" cy="313" r="4.5" fill="#4a5d70"/><text x="39" y="318" font-size="14.5" fill="currentColor">Draft group AI policy</text><circle cx="277" cy="261" r="4.5" fill="#4a5d70"/><text x="289" y="266" font-size="14.5" fill="currentColor">Group AI policy approved</text><circle cx="277" cy="287" r="4.5" fill="#4a5d70"/><text x="289" y="292" font-size="14.5" fill="currentColor">AI server designed with IT</text><circle cx="277" cy="313" r="4.5" fill="#4a5d70"/><text x="289" y="318" font-size="14.5" fill="currentColor">Marketing goes first</text><circle cx="527" cy="261" r="4.5" fill="#4a5d70"/><text x="539" y="266" font-size="14.5" fill="currentColor">AI server pilot running</text><circle cx="527" cy="287" r="4.5" fill="#4a5d70"/><text x="539" y="292" font-size="14.5" fill="currentColor">Administration next</text><circle cx="527" cy="313" r="4.5" fill="#4a5d70"/><text x="539" y="318" font-size="14.5" fill="currentColor">Sector roadmap to COO</text><circle cx="777" cy="261" r="4.5" fill="#4a5d70"/><text x="789" y="266" font-size="14.5" fill="currentColor">Project management</text><circle cx="777" cy="287" r="4.5" fill="#4a5d70"/><text x="789" y="292" font-size="14.5" fill="currentColor">Company by company</text><circle cx="777" cy="313" r="4.5" fill="#4a5d70"/><text x="789" y="318" font-size="14.5" fill="currentColor">Monthly usage reports</text></svg></div>
+    <div class="head"><h1>One roadmap: start small in RVi, then grow</h1>
+      <p class="lead">We start with a small group inside RVi and run the 30 / 60 / 90 plan with them. Then we build it up across RVi, and carry what works to the other companies one at a time. The whole path takes 18 to 24 months, on purpose. Milestones are set up front, and we check in every week.</p></div>
+    <div class="roadmap2" style="color:var(--ink)" role="img" aria-label="Roadmap over 24 months. Months 0 to 3: a small group in RVi runs the 30 60 90 plan. Months 3 to 9: all of RVi, studio by studio. Months 9 to 15: the next company. Months 15 to 24: the whole group, one company at a time. The firm AI server is designed, piloted and then running from month 1 onward. Check-ins every week throughout."><svg viewBox="0 0 1030 372" font-family="'Source Sans 3', 'Segoe UI', Arial, sans-serif"><path d="M250 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="250" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">start</text><path d="M342 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="342" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">3</text><path d="M435 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="435" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">6</text><path d="M528 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="528" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">9</text><path d="M620 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="620" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">12</text><path d="M712 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="712" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">15</text><path d="M805 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="805" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">18</text><path d="M898 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="898" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">21</text><path d="M990 44 V318" stroke="currentColor" stroke-opacity=".14"/><text x="990" y="34" font-size="14" text-anchor="middle" fill="currentColor" opacity=".7">24</text><text x="620" y="14" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor" opacity=".7" letter-spacing="2">MONTHS</text><text x="10" y="83" font-size="17" font-weight="700" fill="currentColor">A small group in RVi</text><rect x="250" y="58" width="92" height="38" rx="19" fill="#ef8a2f"/><text x="352" y="82" font-size="15" font-weight="600" fill="currentColor">30 / 60 / 90</text><text x="10" y="135" font-size="17" font-weight="700" fill="currentColor">All of RVi</text><rect x="342" y="110" width="185" height="38" rx="19" fill="#007c87"/><text x="360" y="134" font-size="15" font-weight="600" fill="#fff">studio by studio</text><text x="10" y="187" font-size="17" font-weight="700" fill="currentColor">The next company</text><rect x="435" y="163" width="122" height="36" rx="18" fill="none" stroke="#4c7a2e" stroke-width="2" stroke-dasharray="5 5"/><rect x="528" y="162" width="185" height="38" rx="19" fill="#4c7a2e"/><text x="546" y="186" font-size="15" font-weight="600" fill="#fff">RVi as the model</text><text x="10" y="239" font-size="17" font-weight="700" fill="currentColor">The whole group</text><rect x="620" y="215" width="122" height="36" rx="18" fill="none" stroke="#4c7a2e" stroke-width="2" stroke-dasharray="5 5"/><rect x="712" y="214" width="278" height="38" rx="19" fill="#4c7a2e"/><text x="730" y="238" font-size="15" font-weight="600" fill="#fff">one company at a time</text><text x="10" y="291" font-size="17" font-weight="700" fill="currentColor">The firm AI server</text><rect x="281" y="266" width="709" height="38" rx="19" fill="#00485c"/><text x="299" y="290" font-size="15" font-weight="600" fill="#fff">design, pilot, then running</text><text x="10" y="334" font-size="17" font-weight="700" fill="currentColor">Weekly check-ins</text><circle cx="250.0" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="265.4" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="280.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="296.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="311.7" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="327.1" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="342.5" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="357.9" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="373.3" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="388.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="404.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="419.6" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="435.0" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="450.4" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="465.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="481.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="496.7" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="512.1" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="527.5" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="542.9" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="558.3" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="573.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="589.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="604.6" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="620.0" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="635.4" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="650.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="666.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="681.7" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="697.1" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="712.5" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="727.9" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="743.3" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="758.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="774.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="789.6" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="805.0" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="820.4" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="835.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="851.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="866.7" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="882.1" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="897.5" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="912.9" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="928.3" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="943.8" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="959.2" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="974.6" cy="328" r="2.6" fill="#ef8a2f"/><circle cx="990.0" cy="328" r="2.6" fill="#ef8a2f"/><text x="528" y="362" font-size="13.5" fill="currentColor" opacity=".75">Dashed outline: work that can start early where a company is ready.</text></svg></div>
   </div></div>
 
   <div class="band dark"><div class="w">
@@ -507,7 +471,7 @@ a{color:#b31f2d}.dark a{color:#e0626d}
           <tr><td>Staff using AI on real work each week, day 90</td><td>5 to 10%</td></tr>
           <tr><td>Staff using AI on real work each week, end of year one</td><td>20 to 30%</td></tr>
           <tr><td>Staff helping to build tools, per company</td><td>a handful</td></tr>
-          <tr><td>Sectors running on the AI server, end of year one</td><td>3</td></tr>
+          <tr><td>Companies on the AI server, end of year one</td><td>RVi, one more starting</td></tr>
         </table>
         <p style="color:var(--bmut);font-size:.9rem">Replaced by real numbers from the day-30 baseline, then reported monthly.</p>
         <div class="clips">
@@ -519,13 +483,13 @@ a{color:#b31f2d}.dark a{color:#e0626d}
   </div></div>
 
   <div class="band"><div class="w">
-    <span class="track">Track A &middot; RVi</span>
+    <span class="track">Stage 1 &middot; A small group in RVi</span>
     <div class="head" style="margin-top:6px"><h2>The RVi plan: prove it where we know the work</h2>
-      <p class="lead">Ten sessions taught in order inside RVi. Fundamentals for everyone first, then NOVA and Charrette, then custom tools built from RVi's own workflows. The same sessions, recorded, become the training for the whole group.</p></div>
+      <p class="lead">Ten sessions taught in order to the first RVi group. Fundamentals first: prompting, which tools to use, when and how to use them, and the policy around them. Then the advanced methods: generative modeling, generative design, generative imagery and rendering, with the tools to do it. Then custom tools, for the people who want to build their own. The same sessions, recorded, become the training for the rest of RVi and then the group.</p></div>
   </div></div>
 
   <div class="band" style="background:var(--surf)"><div class="w">
-    <div class="phead"><span class="day">30</span><div><span class="kick">Track A &middot; Days 1 to 30</span><h2>Fundamentals for every RVi office</h2><p class="mut">Listen, baseline, and teach the basics.</p></div></div>
+    <div class="phead"><span class="day">30</span><div><span class="kick">Days 1 to 30</span><h2>Fundamentals for the first RVi group</h2><p class="mut">Listen, baseline, and teach the basics.</p></div></div>
     <div class="sess">
       <div><h3>Listen and baseline</h3><p class="mut">Meet RVi's president and regional vice presidents. Interview studio leads in each region, starting in Denver and Fort Collins. Audit software, licenses, data rules and the AI staff already use on their own. List where hours are lost.</p></div>
       <div class="clips"></div>
@@ -539,14 +503,14 @@ a{color:#b31f2d}.dark a{color:#e0626d}
       <div class="clips"><figure><video src="media/clip-tandem.mp4" poster="media/clip-tandem.jpg" controls preload="none" playsinline></video><figcaption>Human + AI, working in tandem</figcaption></figure></div>
     </div>
     <div class="sess">
-      <div><h3>Session 4. Responsible practice: policy, data and human review</h3><p class="mut">What may go into a tool, who reviews the output, when use is disclosed to clients. RVi's interim AI policy is issued the same week, and becomes the draft for the group policy in Track B.</p></div>
+      <div><h3>Session 4. Responsible practice: policy, data and human review</h3><p class="mut">What may go into a tool, who reviews the output, when use is disclosed to clients. RVi's interim AI policy is issued the same week, and later becomes the draft for the group policy.</p></div>
       <div class="clips"><figure><video src="media/clip-liability.mp4" poster="media/clip-liability.jpg" controls preload="none" playsinline></video><figcaption>If you use AI, the liability is on you</figcaption></figure></div>
     </div>
     <p class="out2"><b>Day 30, RVi leadership receives:</b> the AI baseline report, the interim AI policy, the approved tool list, the volunteer adapters, and the top workflows where time is lost.</p>
   </div></div>
 
   <div class="band"><div class="w">
-    <div class="phead"><span class="day">60</span><div><span class="kick">Track A &middot; Days 31 to 60</span><h2>RVi's new apps: NOVA and Charrette</h2><p class="mut">Taught on live RVi work, installed for adapters once IT clears them.</p></div></div>
+    <div class="phead"><span class="day">60</span><div><span class="kick">Days 31 to 60</span><h2>Advanced methods: NOVA and Charrette</h2><p class="mut">Taught on live RVi work, installed for adapters once IT clears them.</p></div></div>
     <div class="sess">
       <div><h3>Sessions 5 and 6. Image and video prompting, with NOVA</h3><p class="mut">Sketches, massing models, drone and Google Earth captures turned into client-ready imagery and fast animation that keep design intent. Pilot: NOVA imagery on one live pursuit, timed against today's render turnaround.</p></div>
       <div class="clips"><figure><video src="media/clip-image-prompts.mp4" poster="media/clip-image-prompts.jpg" controls preload="none" playsinline></video><figcaption>Use AI to talk to AI</figcaption></figure><figure><video src="media/clip-animation.mp4" poster="media/clip-animation.jpg" controls preload="none" playsinline></video><figcaption>From massing model to animation</figcaption></figure></div>
@@ -563,9 +527,9 @@ a{color:#b31f2d}.dark a{color:#e0626d}
   </div></div>
 
   <div class="band" style="background:var(--surf)"><div class="w">
-    <div class="phead"><span class="day">90</span><div><span class="kick">Track A &middot; Days 61 to 90</span><h2>Custom tools and the RVi roadmap</h2><p class="mut">Find the workflows worth automating and build the first one.</p></div></div>
+    <div class="phead"><span class="day">90</span><div><span class="kick">Days 61 to 90</span><h2>Custom tools and the RVi roadmap</h2><p class="mut">Find the workflows worth automating and build the first one.</p></div></div>
     <div class="sess">
-      <div><h3>Session 8. Coding with AI: from a useful idea to a tested small tool</h3><p class="mut">How a designer describes a tool in plain English, works through an AI draft and tests it. Out of it comes RVi's tool backlog, ranked by hours saved, and the first tool, built on the group AI server.</p></div>
+      <div><h3>Session 8. Coding with AI: from a useful idea to a tested small tool</h3><p class="mut">How a designer describes a tool in plain English, works through an AI draft and tests it. Out of it comes RVi's tool backlog, ranked by hours saved, and the first tool, built on the firm's AI server.</p></div>
       <div class="clips"><figure><video src="media/clip-custom-tools.mp4" poster="media/clip-custom-tools.jpg" controls preload="none" playsinline></video><figcaption>Custom tools from our own workflows</figcaption></figure><figure><video src="media/clip-terrain.mp4" poster="media/clip-terrain.jpg" controls preload="none" playsinline></video><figcaption>A grading tool built by prompting</figcaption></figure></div>
     </div>
     <div class="sess">
@@ -576,19 +540,19 @@ a{color:#b31f2d}.dark a{color:#e0626d}
   </div></div>
 
   <div class="band dark"><div class="w">
-    <span class="track b">Track B &middot; The Atwell group</span>
-    <div class="head" style="margin-top:6px"><h2>The group roadmap: steady, sector by sector</h2>
-      <p class="lead" style="color:var(--bmut)">Running at the same time as Track A, with the COO and IT. Nothing is rolled out to the group until it has worked somewhere first.</p></div>
+    <span class="track b">Alongside &middot; The platform and the plan</span>
+    <div class="head" style="margin-top:6px"><h2>Built at the same time: the AI server, the budget and the plan</h2>
+      <p class="lead" style="color:var(--bmut)">While the first group learns, we work with the chief technology officer, the chief financial officer and IT on what sits underneath: a custom back-end ChatGPT server for the firm, room for the firm's own local AI models later, and a cost estimate for the whole program.</p></div>
   </div></div>
 
   <div class="band" style="background:var(--surf)"><div class="w">
-    <div class="phead"><span class="day">30</span><div><span class="kick">Track B &middot; Days 1 to 30</span><h2>Find the people and learn the practice</h2><p class="mut">Who uses AI, how, and on which systems.</p></div></div>
+    <div class="phead"><span class="day">30</span><div><span class="kick">Alongside &middot; Days 1 to 30</span><h2>Agree the plan with technology and finance</h2><p class="mut">Who uses AI today, the systems, and a first cost estimate.</p></div></div>
     <div class="sess">
-      <div><h3>Find who is already using AI</h3><p class="mut">A short anonymous survey in all five companies, conversations with each company's leaders, and with IT, a look at which AI tools and accounts are already in use. Nobody is in trouble for using AI; these are the people we learn from first.</p></div>
+      <div><h3>Find who is already using AI</h3><p class="mut">A short anonymous survey inside RVi and, with IT, a look at which AI tools and accounts are already in use. Nobody is in trouble for using AI; these are the people we learn from first, and the first small group comes from them.</p></div>
       <div class="clips"></div>
     </div>
     <div class="sess">
-      <div><h3>Understand how AI is used</h3><p class="mut">Which tasks, which tools and what data goes in. Where hours are lost in marketing, administration and project management, company by company.</p></div>
+      <div><h3>Understand how AI is used</h3><p class="mut">Which tasks, which tools and what data goes in, and where hours are lost in RVi's studios today.</p></div>
       <div class="clips"></div>
     </div>
     <div class="sess">
@@ -596,58 +560,97 @@ a{color:#b31f2d}.dark a{color:#e0626d}
       <div class="clips"></div>
     </div>
     <div class="sess">
-      <div><h3>Draft the group AI policy</h3><p class="mut">Built from RVi's interim policy: what may go into which tool by data class (client, employee, financial, critical infrastructure), human review, vendor vetting and client disclosure.</p></div>
+      <div><h3>A cost estimate, with the CTO and CFO</h3><p class="mut">One estimate for the full 18 to 24 months, based on our hours. Most of the rest is the cost of the tools themselves: accounts, the server and usage. Reviewed with the chief technology officer and the chief financial officer before anything is bought.</p></div>
       <div class="clips"></div>
     </div>
-    <p class="out2"><b>Day 30, the COO receives:</b> who is using AI and how, the systems map, and the draft group AI policy.</p>
+    <p class="out2"><b>Day 30, the CTO and CFO receive:</b> who is using AI in RVi and how, the systems map, and the first cost estimate.</p>
   </div></div>
 
   <div class="band"><div class="w">
-    <div class="phead"><span class="day">60</span><div><span class="kick">Track B &middot; Days 31 to 60</span><h2>Policy, server design and the first sector</h2><p class="mut">The rules in place, the server on paper, marketing on pilot.</p></div></div>
+    <div class="phead"><span class="day">60</span><div><span class="kick">Alongside &middot; Days 31 to 60</span><h2>Policy, server design and milestones</h2><p class="mut">The rules in place, the server on paper, the dates agreed.</p></div></div>
     <div class="sess">
-      <div><h3>Group AI policy approved</h3><p class="mut">Reviewed with leadership, legal and IT, then issued to all five companies with the recorded responsible-practice session from Track A.</p></div>
+      <div><h3>AI policy approved</h3><p class="mut">RVi's interim policy, reviewed with leadership, legal and IT. Written so the rest of the group can take it on later without starting over.</p></div>
       <div class="clips"></div>
     </div>
     <div class="sess">
-      <div><h3>The AI server, designed with IT</h3><p class="mut">Where it runs, how people sign in, what it connects to, what is logged, and which work stays on private in-house models. Codex and Claude Code set up under group accounts to build and run the tools. RVi's tools are its first users.</p></div>
+      <div><h3>The AI server, designed with IT</h3><p class="mut">A custom back-end ChatGPT server for the firm: staff work through one firm account instead of many separate subscriptions, so usage costs less and the data stays with the firm. Where it runs, how people sign in, what it connects to and what is logged. Room is left for the firm's own local AI models. RVi's tools are its first users.</p></div>
       <div class="clips"></div>
     </div>
     <div class="sess">
-      <div><h3>Sector one: marketing</h3><p class="mut">The proposal assistant and image library search piloted with one marketing team from two companies, timed against today's turnaround.</p></div>
+      <div><h3>Milestones and weekly check-ins</h3><p class="mut">Milestones for the full 18 to 24 months agreed with leadership. A standing weekly check-in with our executive sponsor, open to anyone who wants to be in the room.</p></div>
       <div class="clips"></div>
     </div>
-    <p class="out2"><b>Day 60, the COO receives:</b> the approved group AI policy, the AI server design signed off by IT, and the marketing pilot under way.</p>
+    <p class="out2"><b>Day 60, leadership receives:</b> the approved AI policy, the AI server design signed off by IT, and the milestone schedule.</p>
   </div></div>
 
   <div class="band" style="background:var(--surf)"><div class="w">
-    <div class="phead"><span class="day">90</span><div><span class="kick">Track B &middot; Days 61 to 90</span><h2>The server pilot and the sector roadmap</h2><p class="mut">The engine running, and a plan the group can fund.</p></div></div>
+    <div class="phead"><span class="day">90</span><div><span class="kick">Alongside &middot; Days 61 to 90</span><h2>The server pilot and the plan to scale</h2><p class="mut">The engine running, and a plan the group can fund.</p></div></div>
     <div class="sess">
-      <div><h3>AI server pilot running</h3><p class="mut">Approved by IT and running RVi's tools and the first marketing tools, with sign-in, usage logs and cost tracking from day one.</p></div>
+      <div><h3>AI server pilot running</h3><p class="mut">Approved by IT and running RVi's first tools, with sign-in, usage logs and cost tracking from day one.</p></div>
       <div class="clips"></div>
     </div>
     <div class="sess">
-      <div><h3>Sector two: administration</h3><p class="mut">The onboarding guide and contract first-pass review designed with HR, finance and legal. The move from ADP to Workday is the moment to connect HR answers to the server.</p></div>
+      <div><h3>The plan to build up across RVi</h3><p class="mut">Which RVi studios come next and in what order, who the power users are, and which tools each studio gets. Paced so nobody is rushed.</p></div>
       <div class="clips"></div>
     </div>
     <div class="sess">
-      <div><h3>Session for leadership: the group roadmap</h3><p class="mut">With the CEO, COO and company presidents: the sector-by-sector plan with dates, owners and budget, how adapters are rewarded, and how results are judged. Includes a briefing on AI infrastructure and data centers as a market for the group.</p></div>
+      <div><h3>Session for leadership: the group roadmap</h3><p class="mut">With group leadership, the CTO and the CFO: how the work moves from RVi to the other companies one at a time, with dates, owners and budget, how adapters are rewarded, and how results are judged. Includes a briefing on AI infrastructure and data centers as a market for the group.</p></div>
       <div class="clips"></div>
     </div>
-    <p class="out2"><b>Day 90, leadership receives:</b> the AI server pilot, the sector-by-sector roadmap and budget, version one of the acquisition integration kit, and the first monthly usage report.</p>
+    <p class="out2"><b>Day 90, leadership receives:</b> the AI server pilot, the plan and budget to scale across RVi and then the group, and the first monthly usage report.</p>
   </div></div>
 
   <div class="band"><div class="w">
-    <div class="head"><span class="kick">After day 90</span><h2>Sector by sector, one at a time</h2>
-      <p class="lead">Each sector follows the same four steps: find the people, pilot with one team, measure, then open it to all five companies.</p></div>
+    <div class="head"><span class="kick">After day 90</span><h2>RVi first, then one company at a time</h2>
+      <p class="lead">Nothing reaches another company until it has worked in RVi. Some work can run at the same time where another company is ready, but the order holds: start with one, then let it spread.</p></div>
     <table class="stack">
-      <thead><tr><th>Sector</th><th>Starts</th><th>First tools</th><th>Systems</th><th>Who it reaches</th></tr></thead>
+      <thead><tr><th>Stage</th><th>When</th><th>What happens</th><th>Who it reaches</th></tr></thead>
       <tbody>
-        <tr><td>Marketing</td><td>Days 31 to 90</td><td>Proposal assistant, image library search, NOVA pursuit imagery</td><td>Deltek Vantagepoint, InDesign, photo library</td><td>Marketing and pursuit teams in all five companies</td></tr>
-        <tr><td>Administration</td><td>Months 3 to 6</td><td>Onboarding guide, HR and policy answers, contract first pass, invoice checks</td><td>ADP and Workday, Concur, Microsoft 365, SharePoint</td><td>HR, finance, legal and office staff</td></tr>
-        <tr><td>Project management</td><td>Months 6 to 9</td><td>Status and budget summaries, meeting notes to actions, document and spec search</td><td>Deltek Vision and Vantagepoint, Newforma, Bluebeam, Smartsheet</td><td>Project managers in all five companies</td></tr>
-        <tr><td>The practices</td><td>Months 9 to 12, then year two</td><td>Plan and survey QA, NOVA and Charrette, field and commissioning reports</td><td>Civil 3D, ArcGIS, SketchUp, field apps</td><td>Engineers, designers and field staff, company by company</td></tr>
+        <tr><td>A small group in RVi</td><td>Days 1 to 90</td><td>The 30 / 60 / 90: fundamentals, advanced methods, the first custom tool, and the server pilot</td><td>Volunteers from RVi's studios</td></tr>
+        <tr><td>All of RVi</td><td>Months 4 to 9</td><td>Recorded sessions for every studio, a power user in each region, NOVA and Charrette on live work, RVi's own tools on the server</td><td>Every RVi office</td></tr>
+        <tr><td>The next company</td><td>Months 10 to 15</td><td>The same path, taught with RVi's people and results. Shared tools for marketing, administration and project management start here</td><td>One Atwell company</td></tr>
+        <tr><td>The whole group</td><td>Months 16 to 24</td><td>The remaining companies, practice tools for each, the group policy and the server open to all</td><td>All five companies</td></tr>
       </tbody>
     </table>
+  </div></div>
+
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">When it reaches the group</span><h2>Shared work first: marketing, administration and project management</h2>
+      <p class="lead">These run the same way in every company, so one tool can serve all five.</p></div>
+    <div class="sectors">
+      <div class="card st"><span class="host">First</span><h3>Marketing and pursuits</h3>
+        <ul class="l"><li>Proposal assistant: RFP responses, resumes and project sheets drafted from the group's past work</li><li>Search across the project photo and image library</li><li>NOVA imagery for pursuits and interviews</li><li>Win and loss notes turned into lessons for the next pursuit</li></ul>
+        <p class="sys"><b>Systems to connect:</b> Deltek Vantagepoint, Adobe InDesign, the project photo library (OpenAsset or similar, to confirm)</p></div>
+      <div class="card st"><span class="host">Second</span><h3>Administration</h3>
+        <ul class="l"><li>Onboarding guide for every new hire and every acquired firm</li><li>HR, benefits and policy answers in one place</li><li>Contract first-pass review against group standards</li><li>Invoice and expense checks, leadership dashboards</li></ul>
+        <p class="sys"><b>Systems to connect:</b> ADP and the move to Workday, Concur, Microsoft 365 and SharePoint</p></div>
+      <div class="card st"><span class="host">Third</span><h3>Project management</h3>
+        <ul class="l"><li>Project status, budget and earned-value summaries in plain language</li><li>Meeting notes turned into action items and follow-ups</li><li>Search across documents, specifications and standards</li><li>QA checklists before every submittal</li></ul>
+        <p class="sys"><b>Systems to connect:</b> Deltek Vision and Vantagepoint, Newforma, Bluebeam, Smartsheet</p></div>
+    </div>
+    <p class="mut" style="margin-top:16px;font-size:.92rem">Systems listed are the ones named in the group's own job postings. We confirm the full list with IT in the first 30 days.</p>
+  </div></div>
+
+  <div class="band"><div class="w">
+    <div class="head"><span class="kick">Then the practices</span><h2>Practice tools for each company</h2>
+      <p class="lead" style="max-width:none">Each company gets tools built around how it works. Every result is reviewed and signed off by a qualified professional.</p></div>
+    <div class="g5">
+      <div class="st pilot"><h3>Atwell</h3><p class="mut">Plan and survey QA checks, permitting and entitlement research, GIS and mapping assistants, and site due-diligence summaries.</p></div>
+      <div class="st pilot"><h3>RVi</h3><p class="mut">NOVA AI rendering and Charrette automated 3D modeling for visioning, pursuits and public meetings.</p></div>
+      <div class="st pilot"><h3>SCS</h3><p class="mut">Proposal and estimate support for power and energy work, daily field reports, and construction document search.</p></div>
+      <div class="st pilot"><h3>NEI</h3><p class="mut">Drawing and specification checks for transmission and substation work, and fast lookup of utility standards.</p></div>
+      <div class="st pilot inv"><h3>Centurion Power</h3><p>Test and commissioning reports drafted from field data, ready for the engineer's review and stamp.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--surf)"><div class="w">
+    <div class="head"><span class="kick">Every new firm, the same way</span><h2>The acquisition integration kit</h2>
+      <p class="lead" style="max-width:none">A repeatable 90-day path that brings each newly acquired firm onto the group's AI platform, policy and tools.</p></div>
+    <div class="phase">
+      <div><span class="day">30</span><h3>Connect</h3><p class="mut">Accounts on the group platform, the AI policy and approved tools, onboarding assistant for every employee, and an inventory of the firm's own software and data.</p></div>
+      <div><span class="day">60</span><h3>Teach</h3><p class="mut">The fundamentals sessions, recorded and ready. A named power user in the new firm. Its past projects loaded into group knowledge search for proposals.</p></div>
+      <div><span class="day">90</span><h3>Contribute</h3><p class="mut">The firm's best workflows captured as tools for the rest of the group. Its leaders on the group dashboard. Integration reported to the COO.</p></div>
+    </div>
   </div></div>
 
   <!-- scorecard -->
@@ -670,10 +673,10 @@ a{color:#b31f2d}.dark a{color:#e0626d}
   </div></div>
 
   <div class="band dark"><div class="w">
-    <div class="head"><span class="kick">After day 90</span><h2>Year one</h2></div>
+    <div class="head"><span class="kick">Where this lands</span><h2>At 18 to 24 months</h2></div>
     <div class="g3">
-      <div class="st"><h3>RVi, fully running</h3><p>NOVA, Charrette and RVi's own tools in every studio, and RVi's results used to show the other companies what works.</p></div>
-      <div class="st"><h3>The AI server, three sectors on it</h3><p>Approved by IT and running marketing, administration and project management tools for all five companies, with the practices next.</p></div>
+      <div class="st"><h3>RVi, fully running</h3><p>NOVA, Charrette and RVi's own tools in every studio, and RVi's people helping teach the other companies.</p></div>
+      <div class="st"><h3>The AI server, serving the group</h3><p>Approved by IT, running the firm's own ChatGPT back end and the tools built on it, with room for local AI models as they mature.</p></div>
       <div class="st"><h3>The group in public</h3><p>We keep presenting nationally, now with the group's name and its people beside us. The group is seen leading AI in its markets, not following.</p></div>
     </div>
     <div class="clips" style="margin-top:30px">
@@ -690,7 +693,7 @@ a{color:#b31f2d}.dark a{color:#e0626d}
       <p class="lead">We join as a team of two, at the corporate office. Simply put, this is what we would need.</p></div>
     <ul class="asks">
       <li>Full-time corporate roles, working remotely from our Colorado homes, with travel to the companies as needed</li>
-      <li>We start inside RVi, with a direct line to the COO for the group roadmap, and authority across all five companies as each sector is approved</li>
+      <li>We start inside RVi, with a direct line to group leadership, the CTO and the CFO for the plan and its cost, and authority in each company as the work reaches it</li>
       <li>Director-level titles for the Office of Applied Intelligence</li>
       <li>Funded as group overhead, with modeling and rendering billed to projects where it fits</li>
       <li>A significant pay increase, with an annual bonus tied to agreed results</li>
@@ -741,9 +744,9 @@ a{color:#b31f2d}.dark a{color:#e0626d}
 <!-- ============ PORTFOLIO ============ -->
 <section class="view" id="v-design">
     <div class="band" ><div class="w">
-    <div class="head"><span class="kick">Infrastructure modeling</span><h2>Bridges, roadways, transit, energy and dams</h2><p class="lead" style="margin-bottom:6px"><b>Every model starts in SketchUp and ends as a finished render.</b></p>
+    <div class="head"><span class="kick">Infrastructure modeling</span><h2>Bridges, roadways, transit, energy and dams</h2><p class="lead" style="margin-bottom:6px"><b>Every model starts in SketchUp, is rendered in Lumion, and finishes as a photoreal image in NOVA.</b></p>
       <p class="lead">3D models and renderings for more than 100 infrastructure projects: bridges, interchanges, roadway sections, complete streets, transit corridors, energy plants and substations, built from engineering CAD and used for pursuits, public meetings and construction sequencing. Montgomery Dam was modeled from engineering grading data, stage by stage through construction, and rendered in NOVA.</p></div>
-    <div class="pairs"><figure class="pair" style="--d:0.0s"><div class="ph"><img class="su" src="media/infra-00-su.jpg" alt="Highway interchange and rail, SketchUp model" loading="lazy"><img class="rn" src="media/infra-00-r.jpg" alt="Highway interchange and rail, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Highway interchange and rail</figcaption></figure><figure class="pair" style="--d:0.0s"><div class="ph"><img class="su" src="media/infra-01-su.jpg" alt="River bridge, SketchUp model" loading="lazy"><img class="rn" src="media/infra-01-r.jpg" alt="River bridge, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>River bridge</figcaption></figure><figure class="pair" style="--d:-1.1s"><div class="ph"><img class="su" src="media/infra-02-su.jpg" alt="Freeway overpass and light rail, SketchUp model" loading="lazy"><img class="rn" src="media/infra-02-r.jpg" alt="Freeway overpass and light rail, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Freeway overpass and light rail</figcaption></figure><figure class="pair" style="--d:-1.1s"><div class="ph"><img class="su" src="media/infra-03-su.jpg" alt="Pedestrian arch bridge, SketchUp model" loading="lazy"><img class="rn" src="media/infra-03-r.jpg" alt="Pedestrian arch bridge, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Pedestrian arch bridge</figcaption></figure><figure class="pair" style="--d:-2.2s"><div class="ph"><img class="su" src="media/infra-04-su.jpg" alt="Pedestrian bridge beside a substation, SketchUp model" loading="lazy"><img class="rn" src="media/infra-04-r.jpg" alt="Pedestrian bridge beside a substation, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Pedestrian bridge beside a substation</figcaption></figure><figure class="pair" style="--d:-2.2s"><div class="ph"><img class="su" src="media/infra-05-su.jpg" alt="Road bridge over a river, SketchUp model" loading="lazy"><img class="rn" src="media/infra-05-r.jpg" alt="Road bridge over a river, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Road bridge over a river</figcaption></figure><figure class="pair" style="--d:-3.3000000000000003s"><div class="ph"><img class="su" src="media/infra-06-su.jpg" alt="Urban freeway, SketchUp model" loading="lazy"><img class="rn" src="media/infra-06-r.jpg" alt="Urban freeway, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Urban freeway</figcaption></figure><figure class="pair" style="--d:-3.3000000000000003s"><div class="ph"><img class="su" src="media/infra-07-su.jpg" alt="Transit stop on a complete street, SketchUp model" loading="lazy"><img class="rn" src="media/infra-07-r.jpg" alt="Transit stop on a complete street, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Transit stop on a complete street</figcaption></figure><figure class="pair" style="--d:-4.4s"><div class="ph"><img class="su" src="media/infra-08-su.jpg" alt="Complete street intersection, SketchUp model" loading="lazy"><img class="rn" src="media/infra-08-r.jpg" alt="Complete street intersection, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Complete street intersection</figcaption></figure><figure class="pair" style="--d:-4.4s"><div class="ph"><img class="su" src="media/infra-09-su.jpg" alt="Roundabout, SketchUp model" loading="lazy"><img class="rn" src="media/infra-09-r.jpg" alt="Roundabout, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Roundabout</figcaption></figure><figure class="pair" style="--d:-5.5s"><div class="ph"><img class="su" src="media/infra-10-su.jpg" alt="Elevated roadway bents, SketchUp model" loading="lazy"><img class="rn" src="media/infra-10-r.jpg" alt="Elevated roadway bents, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Elevated roadway bents</figcaption></figure><figure class="pair" style="--d:-5.5s"><div class="ph"><img class="su" src="media/infra-11-su.jpg" alt="Energy plant, SketchUp model" loading="lazy"><img class="rn" src="media/infra-11-r.jpg" alt="Energy plant, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Energy plant</figcaption></figure><figure class="pair" style="--d:-6.6000000000000005s"><div class="ph"><img class="su" src="media/infra-12-su.jpg" alt="Energy plant at night, SketchUp model" loading="lazy"><img class="rn" src="media/infra-12-r.jpg" alt="Energy plant at night, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Energy plant at night</figcaption></figure><figure class="pair" style="--d:-6.6000000000000005s"><div class="ph"><img class="su" src="media/infra-13-su.jpg" alt="Electrical substation, SketchUp model" loading="lazy"><img class="rn" src="media/infra-13-r.jpg" alt="Electrical substation, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Electrical substation</figcaption></figure><figure class="pair" style="--d:-7.700000000000001s"><div class="ph"><img class="su" src="media/infra-14-su.jpg" alt="Arch bridge over a rail yard, SketchUp model" loading="lazy"><img class="rn" src="media/infra-14-r.jpg" alt="Arch bridge over a rail yard, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Arch bridge over a rail yard</figcaption></figure><figure class="pair" style="--d:-7.700000000000001s"><div class="ph"><img class="su" src="media/infra-15-su.jpg" alt="Desert interchange aerial, SketchUp model" loading="lazy"><img class="rn" src="media/infra-15-r.jpg" alt="Desert interchange aerial, rendered" loading="lazy"><span class="tg su">SketchUp model</span><span class="tg rn">Rendered</span></div><figcaption>Desert interchange aerial</figcaption></figure></div>
+    <div class="pairs"><figure class="pair" style="--d:0.0s"><div class="ph"><img class="su" src="media/infra-00-su.jpg" alt="Highway interchange and rail, Lumion render" loading="lazy"><img class="rn" src="media/infra-00-r.jpg" alt="Highway interchange and rail, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Highway interchange and rail</figcaption></figure><figure class="pair" style="--d:0.0s"><div class="ph"><img class="su" src="media/infra-01-su.jpg" alt="River bridge, Lumion render" loading="lazy"><img class="rn" src="media/infra-01-r.jpg" alt="River bridge, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>River bridge</figcaption></figure><figure class="pair" style="--d:-1.1s"><div class="ph"><img class="su" src="media/infra-02-su.jpg" alt="Freeway overpass and light rail, Lumion render" loading="lazy"><img class="rn" src="media/infra-02-r.jpg" alt="Freeway overpass and light rail, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Freeway overpass and light rail</figcaption></figure><figure class="pair" style="--d:-1.1s"><div class="ph"><img class="su" src="media/infra-03-su.jpg" alt="Pedestrian arch bridge, Lumion render" loading="lazy"><img class="rn" src="media/infra-03-r.jpg" alt="Pedestrian arch bridge, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Pedestrian arch bridge</figcaption></figure><figure class="pair" style="--d:-2.2s"><div class="ph"><img class="su" src="media/infra-04-su.jpg" alt="Pedestrian bridge beside a substation, Lumion render" loading="lazy"><img class="rn" src="media/infra-04-r.jpg" alt="Pedestrian bridge beside a substation, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Pedestrian bridge beside a substation</figcaption></figure><figure class="pair" style="--d:-2.2s"><div class="ph"><img class="su" src="media/infra-05-su.jpg" alt="Road bridge over a river, Lumion render" loading="lazy"><img class="rn" src="media/infra-05-r.jpg" alt="Road bridge over a river, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Road bridge over a river</figcaption></figure><figure class="pair" style="--d:-3.3000000000000003s"><div class="ph"><img class="su" src="media/infra-06-su.jpg" alt="Urban freeway, Lumion render" loading="lazy"><img class="rn" src="media/infra-06-r.jpg" alt="Urban freeway, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Urban freeway</figcaption></figure><figure class="pair" style="--d:-3.3000000000000003s"><div class="ph"><img class="su" src="media/infra-07-su.jpg" alt="Transit stop on a complete street, Lumion render" loading="lazy"><img class="rn" src="media/infra-07-r.jpg" alt="Transit stop on a complete street, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Transit stop on a complete street</figcaption></figure><figure class="pair" style="--d:-4.4s"><div class="ph"><img class="su" src="media/infra-08-su.jpg" alt="Complete street intersection, Lumion render" loading="lazy"><img class="rn" src="media/infra-08-r.jpg" alt="Complete street intersection, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Complete street intersection</figcaption></figure><figure class="pair" style="--d:-4.4s"><div class="ph"><img class="su" src="media/infra-09-su.jpg" alt="Roundabout, Lumion render" loading="lazy"><img class="rn" src="media/infra-09-r.jpg" alt="Roundabout, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Roundabout</figcaption></figure><figure class="pair" style="--d:-5.5s"><div class="ph"><img class="su" src="media/infra-10-su.jpg" alt="Elevated roadway bents, Lumion render" loading="lazy"><img class="rn" src="media/infra-10-r.jpg" alt="Elevated roadway bents, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Elevated roadway bents</figcaption></figure><figure class="pair" style="--d:-5.5s"><div class="ph"><img class="su" src="media/infra-11-su.jpg" alt="Energy plant, Lumion render" loading="lazy"><img class="rn" src="media/infra-11-r.jpg" alt="Energy plant, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Energy plant</figcaption></figure><figure class="pair" style="--d:-6.6000000000000005s"><div class="ph"><img class="su" src="media/infra-12-su.jpg" alt="Energy plant at night, Lumion render" loading="lazy"><img class="rn" src="media/infra-12-r.jpg" alt="Energy plant at night, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Energy plant at night</figcaption></figure><figure class="pair" style="--d:-6.6000000000000005s"><div class="ph"><img class="su" src="media/infra-13-su.jpg" alt="Electrical substation, Lumion render" loading="lazy"><img class="rn" src="media/infra-13-r.jpg" alt="Electrical substation, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Electrical substation</figcaption></figure><figure class="pair" style="--d:-7.700000000000001s"><div class="ph"><img class="su" src="media/infra-14-su.jpg" alt="Arch bridge over a rail yard, Lumion render" loading="lazy"><img class="rn" src="media/infra-14-r.jpg" alt="Arch bridge over a rail yard, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Arch bridge over a rail yard</figcaption></figure><figure class="pair" style="--d:-7.700000000000001s"><div class="ph"><img class="su" src="media/infra-15-su.jpg" alt="Desert interchange aerial, Lumion render" loading="lazy"><img class="rn" src="media/infra-15-r.jpg" alt="Desert interchange aerial, photoreal" loading="lazy"><span class="tg su">Lumion render</span><span class="tg rn">Photoreal</span></div><figcaption>Desert interchange aerial</figcaption></figure></div>
     <div class="gallery g2x" style="margin-top:18px"><img src="media/dam-00.jpg" alt="Montgomery Dam reservoir aerial" loading="lazy"><img src="media/dam-01.jpg" alt="Montgomery Dam in winter" loading="lazy"><img src="media/dam-02.jpg" alt="Montgomery Dam overall model" loading="lazy"><img src="media/dam-03.jpg" alt="Dam construction staging model" loading="lazy"><img src="media/dam-05.jpg" alt="Dam staging model, phase three" loading="lazy"><img src="media/dam-11.jpg" alt="Dam pump house model" loading="lazy"></div>
   </div></div>
 
@@ -843,6 +846,8 @@ a{color:#b31f2d}.dark a{color:#e0626d}
       </div>
     </div>
 
+    <div class="hl"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg><div><b>Two years at Stanley Consultants, an engineering firm, modeling and rendering infrastructure</b><p>Ran the 3D visualization studio for a 1,000-person engineering firm: more than 200 infrastructure projects in 20 months, with over 150 engineers.</p></div></div>
+
     <h3 class="sub">Experience</h3>
     <table class="cv">
       <tr><td>2020 to now</td><td><b>Confluence</b>, Denver. Digital Studio Manager. Leads firm-mandated AI research and development with Jenn Becker; training, drone and technology implementation across nine offices; built NOVA, the firm's AI rendering app.</td></tr>
@@ -880,7 +885,7 @@ a{color:#b31f2d}.dark a{color:#e0626d}
 </section>
 </main>
 
-<footer><div class="w"><span>Office of Applied Intelligence &nbsp;/&nbsp; Jenn Becker + Daniel Tal &nbsp;/&nbsp; Prepared for the Atwell family of companies</span><span>Rev 02 &nbsp;/&nbsp; December 2026 &nbsp;/&nbsp; Shared privately</span></div></footer>
+<footer><div class="w"><span>Office of Applied Intelligence &nbsp;/&nbsp; Jenn Becker + Daniel Tal &nbsp;/&nbsp; Prepared for the Atwell family of companies</span><span>Rev 03 &nbsp;/&nbsp; December 2026 &nbsp;/&nbsp; Shared privately</span></div></footer>
 
 <script>
 {
@@ -899,6 +904,12 @@ a{color:#b31f2d}.dark a{color:#e0626d}
   const rot=document.getElementById("rot");
   if(rot&&!matchMedia("(prefers-reduced-motion: reduce)").matches){const im=[...rot.querySelectorAll("img")];let i=0;setInterval(()=>{if(!document.getElementById("v-lab").classList.contains("on"))return;im[i].classList.remove("on");i=(i+1)%im.length;im[i].classList.add("on")},4500)}
   fill();
+  const dk=document.getElementById("dk");
+  if(dk){const N=17,n=document.getElementById("dkn"),d=document.getElementById("dkd");let k=1;
+    const go=x=>{k=(x-1+N)%N+1;const s=String(k).padStart(2,"0");dk.src="media/deck/s"+s+".jpg";dk.alt="Slide "+k+" of "+N;n.textContent=k+" / "+N;[...d.children].forEach((e,i)=>e.classList.toggle("on",i===k-1));new Image().src="media/deck/s"+String(k%N+1).padStart(2,"0")+".jpg"};
+    for(let i=1;i<=N;i++){const e=document.createElement("i");e.onclick=()=>go(i);d.append(e)}
+    document.querySelector("#deck .dp").onclick=()=>go(k-1);document.querySelector("#deck .dn").onclick=()=>go(k+1);dk.onclick=()=>go(k+1);dk.style.cursor="pointer";
+    document.getElementById("deck").tabIndex=0;document.getElementById("deck").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")go(k-1);if(e.key==="ArrowRight")go(k+1)});go(1)}
 }
 </script>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><button class="x" aria-label="Close">&times;</button><button class="pv" aria-label="Previous image">&#8249;</button><img alt=""><p></p><button class="nx" aria-label="Next image">&#8250;</button></div>
