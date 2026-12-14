@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>I Direct. Claude Builds.</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#00263a;font-family:Roboto,"Segoe UI",Arial,sans-serif;color:#fff}
+body{background:radial-gradient(ellipse at 50% 40%,#007c87 0%,#00485c 38%,#002a36 78%,#00161d 100%)}
+#view{position:fixed;inset:0;overflow:hidden}
+#fit{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#cam{position:absolute;transform-style:preserve-3d;transition:transform var(--t,1.9s) cubic-bezier(.62,.02,.28,1)}
+#world{position:absolute;transform-style:preserve-3d;transition:transform var(--t,1.9s) cubic-bezier(.62,.02,.28,1)}
+.slide{position:absolute;width:1920px;height:1080px;margin:-540px 0 0 -960px;border-radius:10px;overflow:hidden;
+  box-shadow:0 0 0 2px rgba(109,180,204,.35),0 40px 120px rgba(0,0,0,.55);background:#004a6e;cursor:pointer;
+  opacity:.5;transition:opacity .6s ease,box-shadow .6s ease}
+.slide img{width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+.slide.on{opacity:1;box-shadow:0 0 0 3px #ffd571,0 50px 160px rgba(0,0,0,.6)}
+#grid{position:fixed;inset:0 0 46px 0;z-index:4;display:none;background:rgba(0,21,33,.9);overflow:auto;padding:28px;box-sizing:border-box}
+.over #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;align-content:start}
+#grid img{width:100%;display:block;border-radius:6px;cursor:pointer;outline:2px solid rgba(109,180,204,.35)}
+#grid img:hover,#grid img.on{outline:3px solid #ffd571}
+.node{position:absolute;border-radius:50%;background:#6db4cc;box-shadow:0 0 18px 4px rgba(109,180,204,.55)}
+.node.y{background:#ffd571;box-shadow:0 0 22px 5px rgba(255,213,113,.55)}
+.link{position:absolute;height:3px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(109,180,204,.5),rgba(109,180,204,.08))}
+.trail{position:absolute;height:6px;transform-origin:0 50%;background:linear-gradient(90deg,rgba(239,138,47,.0),rgba(239,138,47,.75),rgba(239,138,47,0));border-radius:3px}
+#hud{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0));font-size:14px;letter-spacing:.04em;z-index:5}
+#hud button{width:38px;height:32px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(0,0,0,.3);color:#fff;font-size:17px;line-height:1;cursor:pointer}
+#hud button:hover{background:#ef8a2f;border-color:#ef8a2f}
+#bar{flex:1;height:4px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:#ef8a2f;transition:width 1.2s ease}
+#n{min-width:64px;text-align:center;font-weight:700}
+#ver{opacity:.55;font-size:12px}
+@media (prefers-reduced-motion:reduce){#cam,#world{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div id="view"><div id="fit"><div id="cam"><div id="world"></div></div></div></div>
+<div id="grid"></div>
+<div id="hud">
+  <button id="prev" aria-label="Previous slide">&#8249;</button>
+  <span id="n">1 / 17</span>
+  <button id="next" aria-label="Next slide">&#8250;</button>
+  <div id="bar"><i></i></div>
+  <button id="map" aria-label="Show all slides" title="All slides">&#9638;</button>
+  <button id="full" aria-label="Full screen" title="Full screen">&#9974;</button>
+  <span id="ver">v0.1.0</span>
+</div>
+<script>
+(() => {
+const N = 17, W = 1920, H = 1080;
+const world = document.getElementById('world'), cam = document.getElementById('cam'), fit = document.getElementById('fit');
+
+// seeded random so the world is the same every time
+let seed = 20270113;
+const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+const R = (a, b) => a + (b - a) * rnd();
+
+// ---- where each slide hangs in space: a long winding flight path that keeps diving deeper
+const P = [];
+for (let i = 0; i < N; i++) {
+  const a = i * 0.85;                                   // angle around the path
+  const rad = i === 0 || i === N - 1 ? 0 : 3400 + 700 * Math.sin(i * 1.7);
+  P.push({
+    x: Math.cos(a) * rad,
+    y: Math.sin(i * 1.3) * 1500 + (i % 2 ? -500 : 500),
+    z: -i * 4200 + Math.sin(a) * 1200,
+    ry: i === 0 || i === N - 1 ? 0 : -Math.cos(a) * 34 + R(-8, 8),
+    rx: i === 0 || i === N - 1 ? 0 : Math.sin(i * 1.3) * 14,
+    rz: i === 0 || i === N - 1 ? 0 : R(-7, 7)
+  });
+}
+const tf = p => `translate3d(${p.x}px,${p.y}px,${p.z}px) rotateY(${p.ry}deg) rotateX(${p.rx}deg) rotateZ(${p.rz}deg)`;
+
+const slides = P.map((p, i) => {
+  const d = document.createElement('div');
+  d.className = 'slide';
+  d.style.transform = tf(p);
+  const im = new Image();
+  im.src = '../media/deck/s' + String(i + 1).padStart(2, '0') + '.jpg';
+  im.alt = 'Slide ' + (i + 1);
+  d.append(im);
+  d.onclick = () => { if (over) { over = false; go(i); } else go(cur + 1); };
+  world.append(d);
+  return d;
+});
+
+// ---- a line in 3D between two points
+function line(a, b, cls) {
+  const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, len = Math.hypot(dx, dy, dz);
+  const yaw = Math.atan2(-dz, dx) * 180 / Math.PI, pitch = Math.asin(dy / len) * 180 / Math.PI;
+  const e = document.createElement('div');
+  e.className = cls;
+  e.style.width = len + 'px';
+  e.style.transform = `translate3d(${a.x}px,${a.y}px,${a.z}px) rotateY(${yaw}deg) rotateZ(${pitch}deg)`;
+  world.append(e);
+}
+// the red flight trail from slide to slide
+for (let i = 0; i < N - 1; i++) line(P[i], P[i + 1], 'trail');
+
+// ---- the network of dots and lines you fly through
+const nodes = [];
+for (let i = 0; i < 650; i++) {
+  const k = R(0, N - 1), a = P[Math.floor(k)], b = P[Math.min(N - 1, Math.floor(k) + 1)], f = k % 1;
+  const n = { x: a.x + (b.x - a.x) * f + R(-6500, 6500), y: a.y + (b.y - a.y) * f + R(-3800, 3800), z: a.z + (b.z - a.z) * f + R(-2600, 2600) };
+  // keep the space right in front of each slide clear
+  if (P.some(p => Math.abs(n.x - p.x) < 1500 && Math.abs(n.y - p.y) < 900 && n.z > p.z - 300 && n.z < p.z + 2600)) continue;
+  nodes.push(n);
+  const s = R(10, 34), e = document.createElement('div');
+  e.className = 'node' + (rnd() < 0.08 ? ' y' : '');
+  e.style.cssText = `width:${s}px;height:${s}px;margin:${-s / 2}px 0 0 ${-s / 2}px;transform:translate3d(${n.x}px,${n.y}px,${n.z}px)`;
+  world.append(e);
+}
+for (let i = 0; i < nodes.length; i++) {
+  let best = -1, bd = 1e12;
+  for (let j = 0; j < nodes.length; j++) {
+    if (j === i) continue;
+    const d = Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y, nodes[i].z - nodes[j].z);
+    if (d < bd) { bd = d; best = j; }
+  }
+  if (best > i || rnd() < 0.35) line(nodes[i], nodes[best], 'link');
+}
+
+const grid = document.getElementById('grid');
+for (let i = 0; i < N; i++) { const g = new Image(); g.src = slides[i].firstChild.src; g.alt = 'Slide ' + (i + 1); g.onclick = () => { over = false; go(i); }; grid.append(g); }
+// ---- camera
+let cur = 0, over = false, scale = 1;
+function size() {
+  scale = Math.min(innerWidth / W, (innerHeight - 46) / H) * 0.94;
+  fit.style.transform = `translateY(-23px) scale(${scale})`;
+  document.getElementById('view').style.perspective = (1500 * scale) + 'px';
+}
+function place(fast) {
+  const p = P[cur];
+  cam.style.setProperty('--t', fast ? '0s' : ''); world.style.setProperty('--t', fast ? '0s' : '');
+  cam.style.transform = `rotateZ(${-p.rz}deg) rotateX(${-p.rx}deg) rotateY(${-p.ry}deg)`;
+  world.style.transform = `translate3d(${-p.x}px,${-p.y}px,${-p.z}px)`;
+  document.body.classList.toggle('over', over);
+  slides.forEach((s, i) => s.classList.toggle('on', i === cur));
+  [...grid.children].forEach((g, i) => g.classList.toggle('on', i === cur));
+  document.getElementById('n').textContent = (cur + 1) + ' / ' + N;
+  document.querySelector('#bar i').style.width = (cur / (N - 1) * 100) + '%';
+  if (!over && self === top) history.replaceState(null, '', '#' + (cur + 1));
+}
+function go(i, fast) { cur = Math.max(0, Math.min(N - 1, i)); place(fast); }
+
+document.getElementById('prev').onclick = () => { over = false; go(cur - 1); };
+document.getElementById('next').onclick = () => { over = false; go(cur + 1); };
+document.getElementById('map').onclick = () => { over = !over; place(); };
+document.getElementById('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); over = false; go(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); over = false; go(cur - 1); }
+  else if (e.key === 'Home') { over = false; go(0); }
+  else if (e.key === 'End') { over = false; go(N - 1); }
+  else if (e.key === 'o' || e.key === 'O' || e.key === 'Escape') { over = !over; place(); }
+  else if (e.key === 'f' || e.key === 'F') document.getElementById('full').click();
+});
+let wheelAt = 0;
+if (self === top) addEventListener('wheel', e => { const t = Date.now(); if (t - wheelAt < 900) return; wheelAt = t; over = false; go(cur + (e.deltaY > 0 ? 1 : -1)); }, { passive: true });
+let tx = null;
+addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
+addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) { over = false; go(cur + (d < 0 ? 1 : -1)); } tx = null; });
+addEventListener('resize', size);
+
+size();
+const h = location.hash.slice(1);
+if (h === 'map') { over = true; place(true); } else go((parseInt(h, 10) || 1) - 1, true);
+})();
+</script>
+</body>
+</html>
