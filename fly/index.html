@@ -29,8 +29,15 @@ body{background:radial-gradient(ellipse at 50% 40%,#007c87 0%,#00485c 38%,#002a3
   background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0));font-size:14px;letter-spacing:.04em;z-index:5}
 #hud button{width:38px;height:32px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(0,0,0,.3);color:#fff;font-size:17px;line-height:1;cursor:pointer}
 #hud button:hover{background:#ef8a2f;border-color:#ef8a2f}
-#bar{flex:1;height:4px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden}
-#bar i{display:block;height:100%;width:0;background:#ef8a2f;transition:width 1.2s ease}
+#mapv{flex:1;height:40px;min-width:120px}
+#mapv .all{fill:none;stroke:rgba(255,255,255,.28);stroke-width:1.5}
+#mapv .done{fill:none;stroke:#ef8a2f;stroke-width:2.5}
+#mapv circle{fill:#0b3a4c;stroke:#6db4cc;stroke-width:1.5;cursor:pointer}
+#mapv circle.seen{fill:#ef8a2f;stroke:#ef8a2f}
+#mapv circle.on{fill:#ffd571;stroke:#fff;stroke-width:2}
+#mapv circle:hover{fill:#fff}
+#sel{height:32px;max-width:210px;border:1px solid rgba(255,255,255,.35);border-radius:6px;background:rgba(0,0,0,.45);color:#fff;font:inherit;padding:0 8px;cursor:pointer}
+#sel option{background:#00263a;color:#fff}
 #n{min-width:64px;text-align:center;font-weight:700}
 #ver{opacity:.55;font-size:12px}
 @media (prefers-reduced-motion:reduce){#cam,#world{transition-duration:.01s}}
@@ -43,10 +50,11 @@ body{background:radial-gradient(ellipse at 50% 40%,#007c87 0%,#00485c 38%,#002a3
   <button id="prev" aria-label="Previous slide">&#8249;</button>
   <span id="n">1 / 17</span>
   <button id="next" aria-label="Next slide">&#8250;</button>
-  <div id="bar"><i></i></div>
+  <svg id="mapv" viewBox="0 0 1000 40" preserveAspectRatio="none" role="img" aria-label="Presentation map"></svg>
+  <select id="sel" aria-label="Go to slide"></select>
   <button id="map" aria-label="Show all slides" title="All slides">&#9638;</button>
   <button id="full" aria-label="Full screen" title="Full screen">&#9974;</button>
-  <span id="ver">v0.1.0</span>
+  <span id="ver">v0.2.0</span>
 </div>
 <script>
 (() => {
@@ -125,6 +133,22 @@ for (let i = 0; i < nodes.length; i++) {
 
 const grid = document.getElementById('grid');
 for (let i = 0; i < N; i++) { const g = new Image(); g.src = slides[i].firstChild.src; g.alt = 'Slide ' + (i + 1); g.onclick = () => { over = false; go(i); }; grid.append(g); }
+// ---- presentation map (the flight path seen from above) and slide selector
+const TITLES = ['Title', 'This deck', 'The shift', 'What I hand off', 'Presentations', '3D models', 'Animation + video', 'Research', 'Tools + apps', 'Websites', 'Outreach', 'Writing + brand', 'Multitasking', 'Memory', 'How a task runs', 'What stays mine', 'Close'];
+const mapv = document.getElementById('mapv'), sel = document.getElementById('sel'), NS = 'http://www.w3.org/2000/svg';
+const zmax = -P[N - 1].z, MP = P.map(p => [20 + 960 * (-p.z / zmax), 20 + p.x / 4200 * 13]);
+const pl = cls => { const e = document.createElementNS(NS, 'polyline'); e.setAttribute('class', cls); e.setAttribute('vector-effect', 'non-scaling-stroke'); mapv.append(e); return e; };
+const allL = pl('all'), doneL = pl('done');
+allL.setAttribute('points', MP.map(m => m.join(',')).join(' '));
+const dots = MP.map((m, i) => {
+  const e = document.createElementNS(NS, 'circle'); e.setAttribute('cx', m[0]); e.setAttribute('cy', m[1]); e.setAttribute('r', 5);
+  const tt = document.createElementNS(NS, 'title'); tt.textContent = (i + 1) + '. ' + TITLES[i]; e.append(tt);
+  e.addEventListener('click', () => { over = false; go(i); }); mapv.append(e);
+  const o = document.createElement('option'); o.value = i; o.textContent = (i + 1) + '. ' + TITLES[i]; sel.append(o);
+  return e;
+});
+sel.onchange = () => { over = false; go(+sel.value); sel.blur(); };
+function fixDots() { const r = mapv.getBoundingClientRect(); const k = (r.width / 1000) / (r.height / 40) || 1; dots.forEach((d, i) => { d.setAttribute('transform', `translate(${MP[i][0]} ${MP[i][1]}) scale(${1 / k} 1) translate(${-MP[i][0]} ${-MP[i][1]})`); }); }
 // ---- camera
 let cur = 0, over = false, scale = 1;
 function size() {
@@ -141,7 +165,9 @@ function place(fast) {
   slides.forEach((s, i) => s.classList.toggle('on', i === cur));
   [...grid.children].forEach((g, i) => g.classList.toggle('on', i === cur));
   document.getElementById('n').textContent = (cur + 1) + ' / ' + N;
-  document.querySelector('#bar i').style.width = (cur / (N - 1) * 100) + '%';
+  doneL.setAttribute('points', MP.slice(0, cur + 1).map(m => m.join(',')).join(' '));
+  dots.forEach((d, i) => d.setAttribute('class', i === cur ? 'on' : i < cur ? 'seen' : ''));
+  sel.value = cur;
   if (!over && self === top) history.replaceState(null, '', '#' + (cur + 1));
 }
 function go(i, fast) { cur = Math.max(0, Math.min(N - 1, i)); place(fast); }
@@ -163,9 +189,9 @@ if (self === top) addEventListener('wheel', e => { const t = Date.now(); if (t -
 let tx = null;
 addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
 addEventListener('touchend', e => { if (tx === null) return; const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) { over = false; go(cur + (d < 0 ? 1 : -1)); } tx = null; });
-addEventListener('resize', size);
+addEventListener('resize', () => { size(); fixDots(); });
 
-size();
+size(); fixDots();
 const h = location.hash.slice(1);
 if (h === 'map') { over = true; place(true); } else go((parseInt(h, 10) || 1) - 1, true);
 })();
